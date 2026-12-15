@@ -1,0 +1,108 @@
+<Application x:Class="LiveTranslator.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#182B38"/>
+    <SolidColorBrush x:Key="Muted" Color="#607382"/>
+    <SolidColorBrush x:Key="Teal" Color="#00796E"/>
+    <SolidColorBrush x:Key="Line" Color="#DEE6E9"/>
+    <Style TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="Window" x:Key="WindowBase">
+      <Setter Property="FontFamily" Value="Segoe UI, Microsoft JhengHei UI"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="UseLayoutRounding" Value="True"/>
+      <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Padding" Value="11,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border Background="{TemplateBinding Background}" CornerRadius="8"
+                      BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+              <Border x:Name="Hover" CornerRadius="8"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Background" Value="#167E9299"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Background" Value="#2813353B"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".46"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="RadioButton" x:Key="Segment">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#5E717C"/>
+      <Setter Property="Padding" Value="10,0"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border Background="Transparent" x:Name="Back" CornerRadius="6" BorderThickness="1" BorderBrush="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Teal}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="White"/>
+                <Setter TargetName="Back" Property="BorderBrush" Value="#D9E4E7"/>
+                <Setter Property="Foreground" Value="{StaticResource Teal}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button" x:Key="IconButton" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Width" Value="34"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons"/>
+    </Style>
+    <Style TargetType="CheckBox" x:Key="Picker">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,0,5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="Tile" CornerRadius="9" Padding="11,8" Background="White" BorderThickness="1" BorderBrush="#E3E9ED">
+              <DockPanel>
+                <Border x:Name="Box" Height="18" Width="18" BorderThickness="1.3" BorderBrush="#ADBDC6"
+                        CornerRadius="5" DockPanel.Dock="Right" Margin="8,0,0,0">
+                  <Path x:Name="Mark" Stroke="White" Visibility="Hidden" StrokeThickness="1.8" StrokeLineJoin="Round"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0,4 L 3.5,7.5 10,0.5"/>
+                </Border>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Background" Value="#F6F9FA"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Tile" Property="Background" Value="#EDF9F6"/>
+                <Setter TargetName="Tile" Property="BorderBrush" Value="#75BEB3"/>
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Teal}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Teal}"/>
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".56"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Application.Resources>
+</Application>

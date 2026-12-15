@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>Exe</OutputType>
+    <StartupObject>LiveTranslator.VisualCheck</StartupObject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LiveTranslator</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="../../src/Desktop/App.xaml" Link="App.xaml"/>
+    <Page Include="../../src/Desktop/MainWindow.xaml" Link="MainWindow.xaml"/>
+    <Page Include="../../src/Desktop/Overlay.xaml" Link="Overlay.xaml"/>
+    <Compile Include="../../src/Desktop/*.cs;../../src/Desktop/Audio/*.cs"/>
+  </ItemGroup>
+</Project>

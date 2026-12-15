@@ -1,0 +1,681 @@
+﻿題號,組別,類別,原文,事前參考譯意,提示或設定,模型,翻譯裝置,實際譯文,語意判讀,未通過原因,單句中位數（毫秒）,測速輪數
+S1,獨立檢查,毛衣,sweater,毛衣,商務會議,Hy-MT3 7B,GPU,毛衣,通過,,32.42,1
+S1,獨立檢查,毛衣,sweater,毛衣,商務會議,Hy-MT3 1.8B,GPU,毛衣,通過,,22.42,1
+S1,獨立檢查,毛衣,sweater,毛衣,商務會議,Hy-MT2 1.8B,GPU,毛衣,通過,,19.44,1
+S1,獨立檢查,毛衣,sweater,毛衣,商務會議,Qwen3.5 2B,GPU,毛衣,通過,,32.62,1
+S1,獨立檢查,毛衣,sweater,毛衣,現有模型,M2M100 418M,CPU,甜點,未通過,誤譯為甜點,79.91,3
+S1,獨立檢查,毛衣,sweater,毛衣,一般,Hy-MT3 7B,GPU,毛衣,通過,,32.32,3
+S1,獨立檢查,毛衣,sweater,毛衣,一般,Hy-MT3 1.8B,GPU,毛衣,通過,,21.37,3
+S1,獨立檢查,毛衣,sweater,毛衣,一般,Hy-MT2 1.8B,GPU,毛衣,通過,,22.05,3
+S1,獨立檢查,毛衣,sweater,毛衣,一般,Qwen3.5 2B,GPU,毛衣,通過,,32.55,3
+S1,獨立檢查,毛衣,sweater,毛衣,另測顯卡,M2M100 418M,GPU,甜點,未通過,誤譯為甜點,35.54,3
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,商務會議,Hy-MT3 7B,GPU,我需要一件毛衣。,通過,,67.09,1
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,商務會議,Hy-MT3 1.8B,GPU,我需要一件毛衣。,通過,,38.18,1
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,商務會議,Hy-MT2 1.8B,GPU,我需要一件毛衣。,通過,,34.23,1
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,商務會議,Qwen3.5 2B,GPU,我需要一件毛衣。,通過,,43.45,1
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,現有模型,M2M100 418M,CPU,我需要一個甜點。,未通過,誤譯為甜點,139.93,3
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,一般,Hy-MT3 7B,GPU,我需要一件毛衣。,通過,,65.71,3
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,一般,Hy-MT3 1.8B,GPU,我需要一件毛衣。,通過,,38.02,3
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,一般,Hy-MT2 1.8B,GPU,我需要一件毛衣。,通過,,35.02,3
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,一般,Qwen3.5 2B,GPU,我需要一件毛衣。,通過,,42.04,3
+S2,獨立檢查,毛衣,I need a sweater.,我需要一件毛衣。,另測顯卡,M2M100 418M,GPU,我需要一個甜點。,未通過,誤譯為甜點,55.51,3
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,商務會議,Hy-MT3 7B,GPU,我昨天買了一件新毛衣。,通過,,83.59,1
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,商務會議,Hy-MT3 1.8B,GPU,我昨天買了一件新毛衣。,通過,,49.43,1
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,商務會議,Hy-MT2 1.8B,GPU,昨天我買了一件新毛衣。,通過,,42.17,1
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,商務會議,Qwen3.5 2B,GPU,昨天我買了一件新毛衣。,通過,,49.63,1
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,現有模型,M2M100 418M,CPU,昨天我買了一塊新糖果。,未通過,誤譯為糖果,184.44,3
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,一般,Hy-MT3 7B,GPU,我昨天買了一件新毛衣。,通過,,85.29,3
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,一般,Hy-MT3 1.8B,GPU,我昨天買了一件新毛衣。,通過,,47.6,3
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,一般,Hy-MT2 1.8B,GPU,昨天我買了一件新毛衣。,通過,,46.68,3
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,一般,Qwen3.5 2B,GPU,昨天我買了一件新毛衣。,通過,,51.84,3
+S3,獨立檢查,毛衣,I bought a new sweater yesterday.,我昨天買了一件新毛衣。,另測顯卡,M2M100 418M,GPU,昨天我買了一塊新糖果。,未通過,誤譯為糖果,81.53,3
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,商務會議,Hy-MT3 7B,GPU,她穿著一件紅色毛衣。,通過,,94.88,1
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,商務會議,Hy-MT3 1.8B,GPU,她穿著紅色毛衣。,通過,,49.67,1
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,商務會議,Hy-MT2 1.8B,GPU,她穿著一件紅色毛衣。,通過,,47.54,1
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,商務會議,Qwen3.5 2B,GPU,她穿著一件紅色毛衣。,通過,,49.24,1
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,現有模型,M2M100 418M,CPU,她穿著紅色的衣服。,未通過,只說衣服，沒譯出毛衣,155.24,3
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,一般,Hy-MT3 7B,GPU,她穿著一件紅色毛衣。,通過,,91.77,3
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,一般,Hy-MT3 1.8B,GPU,她穿著紅色毛衣。,通過,,50.41,3
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,一般,Hy-MT2 1.8B,GPU,她穿著一件紅色毛衣。,通過,,48.85,3
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,一般,Qwen3.5 2B,GPU,她穿著一件紅色毛衣。,通過,,49.25,3
+S4,獨立檢查,毛衣,She is wearing a red sweater.,她穿著一件紅色毛衣。,另測顯卡,M2M100 418M,GPU,她穿著紅色的衣服。,未通過,只說衣服，沒譯出毛衣,67.45,3
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,商務會議,Hy-MT3 7B,GPU,這咖啡比我預期的還要甜。,通過,,102.98,1
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,商務會議,Hy-MT3 1.8B,GPU,咖啡比我預期的還甜。,通過,,51.78,1
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,商務會議,Hy-MT2 1.8B,GPU,咖啡比我預期的還要甜。,通過,,48.62,1
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,商務會議,Qwen3.5 2B,GPU,咖啡比預期的更甜。,通過,,52.44,1
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,現有模型,M2M100 418M,CPU,咖啡比我預期的甜點。,未通過,比較甜度被譯成甜點,171.32,3
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,一般,Hy-MT3 7B,GPU,這咖啡比我預期的還要甜。,通過,,101.16,3
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,一般,Hy-MT3 1.8B,GPU,咖啡比我預期的更甜。,通過,,54.12,3
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,一般,Hy-MT2 1.8B,GPU,咖啡比我預期的更甜。,通過,,51.32,3
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,一般,Qwen3.5 2B,GPU,咖啡比我想像的更甜。,通過,,56.52,3
+E01,主測,日常語意,The coffee is sweeter than I expected.,這杯咖啡比我預期的還甜。,另測顯卡,M2M100 418M,GPU,咖啡比我預期的甜點。,未通過,比較甜度被譯成甜點,75.64,3
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,商務會議,Hy-MT3 7B,GPU,把備用鑰匙留在櫃臺上。,通過,,126.49,1
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,商務會議,Hy-MT3 1.8B,GPU,把備用鑰匙留在櫃檯上。,通過,,69.5,1
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,商務會議,Hy-MT2 1.8B,GPU,備用鑰匙請放在櫃檯上。,通過,,56.89,1
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,商務會議,Qwen3.5 2B,GPU,請將鑰匙留在櫃臺上。,未通過,少了備用這個限定,56.44,1
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,現有模型,M2M100 418M,CPU,把備用鑰匙放在筆記本上。,未通過,把檯面譯成筆記本,227.84,3
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,一般,Hy-MT3 7B,GPU,把備用鑰匙留在櫃臺上。,通過,,123.88,3
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,一般,Hy-MT3 1.8B,GPU,把備用鑰匙留在櫃檯上。,通過,,72.92,3
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,一般,Hy-MT2 1.8B,GPU,將備用鑰匙放在櫃檯上。,通過,,63.25,3
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,一般,Qwen3.5 2B,GPU,將鑰匙留在櫃臺上。,未通過,少了備用這個限定,56.07,3
+E02,主測,日常語意,Leave the spare keys on the counter.,把備用鑰匙放在檯面上。,另測顯卡,M2M100 418M,GPU,把備用鑰匙放在筆記本上。,未通過,把檯面譯成筆記本,100.12,3
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,商務會議,Hy-MT3 7B,GPU,我的筆電已插上電源，但電池沒有在充電。,通過,,175.44,1
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,商務會議,Hy-MT3 1.8B,GPU,我的筆電已插電，但電池沒有充電。,通過,,73.95,1
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,商務會議,Hy-MT2 1.8B,GPU,我的筆電已經插上電源，但電池卻沒有充電。,通過,,81.44,1
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,商務會議,Qwen3.5 2B,GPU,我的筆記型電腦已連線電源，但電池卻無法充電。,通過,,70.28,1
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,現有模型,M2M100 418M,CPU,"我的筆記型電腦連線,但電池不充電。",未通過,未說明已接上電源,290.65,3
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,一般,Hy-MT3 7B,GPU,我的筆電已插上電源，但電池沒有在充電。,通過,,176.56,3
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,一般,Hy-MT3 1.8B,GPU,我的筆電已插電，但電池沒有充電。,通過,,76.58,3
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,一般,Hy-MT2 1.8B,GPU,我的筆電已連線電源，但電池無法充電。,通過,,78.24,3
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,一般,Qwen3.5 2B,GPU,我的筆記型電腦已連線電源，但電池卻無法充電。,通過,,72.62,3
+E03,主測,日常語意,"My laptop is plugged in, but the battery isn't charging.",我的筆電插了電，但電池沒有在充電。,另測顯卡,M2M100 418M,GPU,"我的筆記型電腦連線,但電池不充電。",未通過,未說明已接上電源,125.46,3
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,商務會議,Hy-MT3 7B,GPU,您介意拉上窗簾以減少刺眼光線嗎？,通過,,167.36,1
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,商務會議,Hy-MT3 1.8B,GPU,您介意拉上窗簾以減少眩光嗎？,通過,,78.47,1
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,商務會議,Hy-MT2 1.8B,GPU,請問您介意拉上窗簾以減少眩光嗎？,通過,,75.6,1
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,商務會議,Qwen3.5 2B,GPU,請拉上窗簾以遮擋陽光。,通過,,64.64,1
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,現有模型,M2M100 418M,CPU,"你想想畫窗簾,以切斷閃光嗎?",未通過,把拉上窗簾譯成畫窗簾,248.63,3
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,一般,Hy-MT3 7B,GPU,您介意拉上窗簾以減少刺眼光線嗎？,通過,,166.52,3
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,一般,Hy-MT3 1.8B,GPU,您介意拉上窗簾以減少眩光嗎？,通過,,79.83,3
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,一般,Hy-MT2 1.8B,GPU,您介意拉上窗簾以減少眩光嗎？,通過,,69.9,3
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,一般,Qwen3.5 2B,GPU,請拉上窗簾以遮擋陽光。,通過,,63.13,3
+E04,主測,日常語意,Would you mind drawing the curtains to cut the glare?,可以把窗簾拉上以減少眩光嗎？,另測顯卡,M2M100 418M,GPU,"你想想畫窗簾,以切斷閃光嗎?",未通過,把拉上窗簾譯成畫窗簾,105.36,3
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,商務會議,Hy-MT3 7B,GPU,我稍微遲到了。沒有我的話，你們先開始吧。,通過,,179.62,1
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,商務會議,Hy-MT3 1.8B,GPU,我稍微遲到了一些。不用等我，繼續進行吧。,通過,,82.42,1
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,商務會議,Hy-MT2 1.8B,GPU,我來得有點晚。你可以先進行，不用等我。,通過,,62.49,1
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,商務會議,Qwen3.5 2B,GPU,我來不及了，請先過。,未通過,會稍晚到變成來不及,58.71,1
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,現有模型,M2M100 418M,CPU,"我跑得很晚,走得很晚。",未通過,沒有表達會晚到、請大家先開始,244.22,3
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,一般,Hy-MT3 7B,GPU,我稍微遲到了。沒有我的話，你們先開始吧。,通過,,175.24,3
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,一般,Hy-MT3 1.8B,GPU,我稍微遲到了一些。不用等我，請繼續吧。,通過,,84.19,3
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,一般,Hy-MT2 1.8B,GPU,我來得有點晚。你先進行吧，我不用參與。,未通過,擅自加入不參與,73.09,3
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,一般,Qwen3.5 2B,GPU,我來不及了。沒關係，你直接去吧。,未通過,會稍晚到變成來不及,66.21,3
+E05,主測,日常語意,I'm running a little late. Go ahead without me.,我會晚一點到，你們先開始，不用等我。,另測顯卡,M2M100 418M,GPU,"我走得很晚,走得很早,沒有我。",未通過,沒有表達會晚到、請大家先開始,111.56,3
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,商務會議,Hy-MT3 7B,GPU,我們的印表機紙用完了，墨水沒有。,未通過,墨水有沒有用完有歧義,151.32,1
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,商務會議,Hy-MT3 1.8B,GPU,我們用完了印紙，不是墨水。,通過,,57.99,1
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,商務會議,Hy-MT2 1.8B,GPU,紙張用完了，但墨水還有。,通過,,56.12,1
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,商務會議,Qwen3.5 2B,GPU,我們用盡了印表紙，但墨水未盡。,通過,,71.88,1
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,現有模型,M2M100 418M,CPU,"我們從印刷紙上跑出來,而不是印刷。",未通過,誤解用完的意思,244.47,3
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,一般,Hy-MT3 7B,GPU,我們用完了印表機紙，沒有用完墨水。,通過,,162.72,3
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,一般,Hy-MT3 1.8B,GPU,我們用完了印表機紙，沒有墨水。,未通過,變成墨水也沒了,65.73,3
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,一般,Hy-MT2 1.8B,GPU,我們用完了印表機紙，沒有用完墨汁。,通過,,70.61,3
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,一般,Qwen3.5 2B,GPU,我們用盡了印表紙，卻未用盡墨水。,通過,,76.24,3
+E06,主測,日常語意,"We ran out of printer paper, not ink.",用完的是印表紙，墨水還有。,另測顯卡,M2M100 418M,GPU,"我們從印刷紙上跑出來,而不是墨水。",未通過,誤解用完的意思,106.12,3
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,商務會議,Hy-MT3 7B,GPU,我把夾克忘在計程車後座了。,通過,,133.12,1
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,商務會議,Hy-MT3 1.8B,GPU,我把外套落在計程車後座裡了。,通過,,63.13,1
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,商務會議,Hy-MT2 1.8B,GPU,我把夾剋落在出租車的後座上。,通過,,58.48,1
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,商務會議,Qwen3.5 2B,GPU,我把外套放在車廂後座的座位上。,未通過,未交代計程車,60.14,1
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,現有模型,M2M100 418M,CPU,我把我的外套留在房間的後座。,未通過,把計程車譯成房間,247.7,3
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,一般,Hy-MT3 7B,GPU,我把夾克忘在計程車後座了。,通過,,134.22,3
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,一般,Hy-MT3 1.8B,GPU,我把外套留在計程車後座。,通過,,53.42,3
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,一般,Hy-MT2 1.8B,GPU,我將夾剋落在計程車後座上。,通過,,63.0,3
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,一般,Qwen3.5 2B,GPU,我把外套留在車廂後座上了。,未通過,未交代計程車,60.59,3
+E07,主測,日常語意,I left my jacket in the back seat of the cab.,我把外套忘在計程車後座了。,另測顯卡,M2M100 418M,GPU,我把我的外套留在房間的後座。,未通過,把計程車譯成房間,97.8,3
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,商務會議,Hy-MT3 7B,GPU,有風從窗戶吹進來。,通過,,102.86,1
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,商務會議,Hy-MT3 1.8B,GPU,有草案從窗戶進來。,未通過,這裡指窗戶透風,52.56,1
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,商務會議,Hy-MT2 1.8B,GPU,窗戶旁邊有草案正在送進來。,未通過,這裡指窗戶透風,58.67,1
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,商務會議,Qwen3.5 2B,GPU,有份檔案透過窗戶送來。,未通過,這裡指窗戶透風,59.89,1
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,現有模型,M2M100 418M,CPU,有一個草案通過視窗進來。,未通過,這裡指窗戶透風,184.41,3
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,一般,Hy-MT3 7B,GPU,有風從窗戶吹進來。,通過,,101.45,3
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,一般,Hy-MT3 1.8B,GPU,有草稿從窗戶進來。,未通過,這裡指窗戶透風,53.38,3
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,一般,Hy-MT2 1.8B,GPU,有風從窗戶吹進來。,通過,,49.37,3
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,一般,Qwen3.5 2B,GPU,有封信件透過窗戶送來。,未通過,這裡指窗戶透風,56.52,3
+E08,主測,日常語意,There's a draft coming in through the window.,有一股風從窗戶縫吹進來。,另測顯卡,M2M100 418M,GPU,有一個草案通過視窗進來。,未通過,這裡指窗戶透風,80.22,3
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,商務會議,Hy-MT3 7B,GPU,您已靜音。可以解除靜音嗎？,通過,,116.44,1
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,商務會議,Hy-MT3 1.8B,GPU,您已靜音。能否解除靜音？,通過,,64.28,1
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,商務會議,Hy-MT2 1.8B,GPU,您正在靜音狀態，可以取消靜音嗎？,通過,,68.11,1
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,商務會議,Qwen3.5 2B,GPU,您已失聲。請自行恢復聲音。,未通過,靜音誤譯為失聲,60.21,1
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,現有模型,M2M100 418M,CPU,"你是沉默的,你能不能自己沉默嗎?",未通過,未正確表達解除麥克風靜音,255.69,3
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,一般,Hy-MT3 7B,GPU,你已靜音。可以取消靜音嗎？,通過,,117.64,3
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,一般,Hy-MT3 1.8B,GPU,您已靜音。能否解除靜音？,通過,,64.41,3
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,一般,Hy-MT2 1.8B,GPU,您已關閉擴音功能。可以開啟擴音嗎？,未通過,未正確表達解除麥克風靜音,77.78,3
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,一般,Qwen3.5 2B,GPU,您已靜音。請自行解除靜音。,通過,,66.65,3
+E09,主測,會議口語,You're on mute. Could you unmute yourself?,你現在是靜音，可以開一下麥克風嗎？,另測顯卡,M2M100 418M,GPU,"你是沉默的,你能不能自己沉默嗎?",未通過,未正確表達解除麥克風靜音,105.66,3
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,商務會議,Hy-MT3 7B,GPU,您的音訊斷斷續續的。可以請您重複最後一部分嗎？,通過,,191.81,1
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,商務會議,Hy-MT3 1.8B,GPU,您的聲音正在斷裂。能否重複最後一段？,通過,,78.91,1
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,商務會議,Hy-MT2 1.8B,GPU,您的音訊正在斷裂。請重複最後一部分嗎？,通過,,71.23,1
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,商務會議,Qwen3.5 2B,GPU,您的聲音正在斷續。請重讀最後一段。,通過,,65.06,1
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,現有模型,M2M100 418M,CPU,"你的音訊正在崩潰,你能否重複最後一部分?",未通過,音訊崩潰沒有說清楚聲音斷斷續續,289.04,3
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,一般,Hy-MT3 7B,GPU,你的音訊斷斷續續的。可以請你重複最後一部分嗎？,通過,,188.01,3
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,一般,Hy-MT3 1.8B,GPU,您的音訊正在斷裂。能否重複最後一段？,通過,,74.61,3
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,一般,Hy-MT2 1.8B,GPU,您的音訊正在斷裂。可以重複最後一部分嗎？,通過,,79.12,3
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,一般,Qwen3.5 2B,GPU,您的聲音斷續了，請重讀最後一段。,通過,,67.05,3
+E10,主測,會議口語,Your audio is breaking up. Could you repeat the last part?,你的聲音斷斷續續，能再說一次最後那段嗎？,另測顯卡,M2M100 418M,GPU,"你的音訊正在崩潰,你能重複最後一部分嗎?",未通過,音訊崩潰沒有說清楚聲音斷斷續續,124.86,3
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,商務會議,Hy-MT3 7B,GPU,我們把這個議題暫停討論，接著進入下一項。,未通過,未傳達會後另談的意思,188.57,1
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,商務會議,Hy-MT3 1.8B,GPU,我們把這個議題暫停一下，然後轉到下一項議題。,未通過,未傳達會後另談的意思,92.55,1
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,商務會議,Hy-MT2 1.8B,GPU,我們將這個議題暫停，然後轉向下一個議程。,未通過,未傳達會後另談的意思,76.39,1
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,商務會議,Qwen3.5 2B,GPU,讓我們將此議題另作處理，並移轉至下一個議題。,通過,,75.64,1
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,現有模型,M2M100 418M,CPU,"讓我們把它放在離線上,然後轉到下一個專案。",未通過,未傳達會後另談的意思,273.5,3
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,一般,Hy-MT3 7B,GPU,我們先把這個暫且擱下，接著進入下一項。,未通過,未傳達會後另談的意思,181.35,3
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,一般,Hy-MT3 1.8B,GPU,我們把這個離線處理，然後轉到下一項。,未通過,未傳達會後另談的意思,78.25,3
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,一般,Hy-MT2 1.8B,GPU,我們將這個專案暫停，然後繼續下一個專案。,未通過,未傳達會後另談的意思,88.23,3
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,一般,Qwen3.5 2B,GPU,讓我們暫時放下，轉到下一個專案。,未通過,未傳達會後另談的意思,58.92,3
+E11,主測,會議口語,Let's take this offline and move on to the next item.,這件事會後再私下討論，先進入下一個議題。,另測顯卡,M2M100 418M,GPU,"讓我們把它放在離線上,然後轉到下一個專案。",未通過,未傳達會後另談的意思,119.52,3
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,商務會議,Hy-MT3 7B,GPU,在結束之前，由誰來記錄會議紀要？,通過,,152.68,1
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,商務會議,Hy-MT3 1.8B,GPU,在結束之前，誰來記錄會議紀要？,通過,,78.48,1
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,商務會議,Hy-MT2 1.8B,GPU,結束之前，誰來記錄會議記錄？,通過,,68.92,1
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,商務會議,Qwen3.5 2B,GPU,在結束之前，誰來記錄會議紀錄？,通過,,61.13,1
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,現有模型,M2M100 418M,CPU,"在我們打架之前,誰會拿到分鐘?",未通過,誤解會議紀錄和結束會議,231.25,3
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,一般,Hy-MT3 7B,GPU,在結束之前，誰要記錄會議紀要？,通過,,142.72,3
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,一般,Hy-MT3 1.8B,GPU,在結束之前，誰來記錄會議紀要？,通過,,82.86,3
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,一般,Hy-MT2 1.8B,GPU,在我們結束之前，誰來記錄會議記錄？,通過,,75.55,3
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,一般,Qwen3.5 2B,GPU,在結束之前，誰來記錄會議紀錄？,通過,,58.04,3
+E12,主測,會議口語,"Before we wrap up, who's taking the minutes?",會議結束前確認一下，誰負責做會議紀錄？,另測顯卡,M2M100 418M,GPU,"在我們打架之前,誰會拿到分鐘?",未通過,誤解會議紀錄和結束會議,98.95,3
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,商務會議,Hy-MT3 7B,GPU,我會簡單帶您瞭解新的入職流程。,通過,,125.58,1
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,商務會議,Hy-MT3 1.8B,GPU,我將簡單為您介紹新的入職流程。,通過,,72.25,1
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,商務會議,Hy-MT2 1.8B,GPU,我會簡要地為您說明新的入門流程。,通過,,62.16,1
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,商務會議,Qwen3.5 2B,GPU,我將簡要介紹新的入職流程。,通過,,59.98,1
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,現有模型,M2M100 418M,CPU,我將簡短地跟著你穿過新航行流。,未通過,把加入流程誤解為航線,261.84,3
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,一般,Hy-MT3 7B,GPU,我會簡單帶您瞭解新的入職流程。,通過,,129.28,3
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,一般,Hy-MT3 1.8B,GPU,我會簡單為您說明新的入職流程。,通過,,68.48,3
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,一般,Hy-MT2 1.8B,GPU,我會簡要地為您說明新的入門流程。,通過,,67.35,3
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,一般,Qwen3.5 2B,GPU,我將簡要為您說明新的入職流程。,通過,,65.94,3
+E13,主測,會議口語,I'll briefly walk you through the new onboarding flow.,我會帶大家簡單看一下新的加入流程。,另測顯卡,M2M100 418M,GPU,我將簡要地跟著你穿過新航線。,未通過,把加入流程誤解為航線,105.56,3
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,商務會議,Hy-MT3 7B,GPU,大家對於範圍是否有共識？,通過,,104.21,1
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,商務會議,Hy-MT3 1.8B,GPU,大家對範圍是否一致？,通過,,47.57,1
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,商務會議,Hy-MT2 1.8B,GPU,是否所有人對範圍有相同理解？,通過,,49.5,1
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,商務會議,Qwen3.5 2B,GPU,各位對此次會議的範圍是否一致？,通過,,57.5,1
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,現有模型,M2M100 418M,CPU,每個人都在相同的頁面上?,未通過,沒有譯出對範圍理解一致,241.65,3
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,一般,Hy-MT3 7B,GPU,大家對範圍的認知都一致嗎？,通過,,120.71,3
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,一般,Hy-MT3 1.8B,GPU,大家對範圍的看法是否一致？,通過,,53.88,3
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,一般,Hy-MT2 1.8B,GPU,大家都對範圍有同一理解嗎？,通過,,59.17,3
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,一般,Qwen3.5 2B,GPU,大家對範圍的認知是否一致？,通過,,55.43,3
+E14,主測,會議口語,Is everyone on the same page about the scope?,大家對範圍的理解都一致嗎？,另測顯卡,M2M100 418M,GPU,每個人都在相同的頁面上?,未通過,沒有譯出對範圍理解一致,105.56,3
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,商務會議,Hy-MT3 7B,GPU,能否只分享視窗，而非整個螢幕？,通過,,135.26,1
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,商務會議,Hy-MT3 1.8B,GPU,能否只分享視窗而非整個螢幕？,通過,,62.87,1
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,商務會議,Hy-MT2 1.8B,GPU,請只分享視窗，而非整個螢幕？,通過,,62.08,1
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,商務會議,Qwen3.5 2B,GPU,能否僅提供視窗內容，而非整個螢幕？,通過,,65.26,1
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,現有模型,M2M100 418M,CPU,你能否只分享窗戶而不是整個螢幕?,未通過,把電腦視窗譯成實體窗戶,230.45,3
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,一般,Hy-MT3 7B,GPU,可以只分享視窗，而不是整個螢幕嗎？,通過,,141.59,3
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,一般,Hy-MT3 1.8B,GPU,能否只分享視窗，而非整個螢幕？,通過,,70.86,3
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,一般,Hy-MT2 1.8B,GPU,您可以只分享視窗，而非整個螢幕嗎？,通過,,67.01,3
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,一般,Qwen3.5 2B,GPU,能否僅提供視窗內容，而非整個螢幕？,通過,,63.72,3
+E15,主測,會議口語,Could you share just the window instead of your entire screen?,可以只分享那個視窗，不要分享整個螢幕嗎？,另測顯卡,M2M100 418M,GPU,你能否只分享窗戶而不是整個螢幕?,未通過,把電腦視窗譯成實體窗戶,98.97,3
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,商務會議,Hy-MT3 7B,GPU,抱歉打斷一下，但我們有點偏離主題了。,通過,,150.75,1
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,商務會議,Hy-MT3 1.8B,GPU,抱歉打斷，但我們稍微偏離了主題。,通過,,71.97,1
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,商務會議,Hy-MT2 1.8B,GPU,很抱歉打斷，但我們現在有些偏離了正軌。,通過,,69.78,1
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,商務會議,Qwen3.5 2B,GPU,抱歉插嘴，但我們似乎跑偏了。,通過,,63.95,1
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,現有模型,M2M100 418M,CPU,"對不起,但我們走了一會兒。",未通過,沒有譯出離題,218.19,3
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,一般,Hy-MT3 7B,GPU,抱歉插話，但我們有點偏離主題了。,通過,,145.86,3
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,一般,Hy-MT3 1.8B,GPU,抱歉打斷，但我們現在稍微偏離了軌道。,通過,,77.75,3
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,一般,Hy-MT2 1.8B,GPU,對不起打斷了，但我們可能偏離了主題。,通過,,69.96,3
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,一般,Qwen3.5 2B,GPU,抱歉插嘴，但我們似乎跑偏了。,通過,,69.4,3
+E16,主測,會議口語,"Sorry to cut in, but we're getting a bit off track.",抱歉打斷一下，我們有點離題了。,另測顯卡,M2M100 418M,GPU,"對不起,但我們走了一會兒。",未通過,沒有譯出離題,94.12,3
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,商務會議,Hy-MT3 7B,GPU,我們已將截止日期提前兩天。,通過,,108.28,1
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,商務會議,Hy-MT3 1.8B,GPU,我們已將截止日期提前兩天。,通過,,52.12,1
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,商務會議,Hy-MT2 1.8B,GPU,我們將截止日期提前了兩天。,通過,,46.81,1
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,商務會議,Qwen3.5 2B,GPU,我們將截止日期提前兩天。,通過,,45.44,1
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,現有模型,M2M100 418M,CPU,我們將期限推遲為兩天。,未通過,把提前誤譯為延後,187.08,3
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,一般,Hy-MT3 7B,GPU,我們把截止日期提前了兩天。,通過,,110.72,3
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,一般,Hy-MT3 1.8B,GPU,我們已將截止日期提前兩天。,通過,,51.54,3
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,一般,Hy-MT2 1.8B,GPU,我們將截止日期提前了兩天。,通過,,47.2,3
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,一般,Qwen3.5 2B,GPU,我們已將截止日期往前推了兩天。,通過,,57.3,3
+E17,主測,時間日期,We've moved the deadline up by two days.,我們把截止日期提前了兩天。,另測顯卡,M2M100 418M,GPU,我們將期限延長兩天。,未通過,把提前誤譯為延後,73.71,3
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,商務會議,Hy-MT3 7B,GPU,我們可以把示範延後半小時嗎？,通過,,132.91,1
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,商務會議,Hy-MT3 1.8B,GPU,我們能把演示會推遲半小時嗎？,通過,,66.3,1
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,商務會議,Hy-MT2 1.8B,GPU,能否將演示時間推遲半小時？,通過,,53.41,1
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,商務會議,Qwen3.5 2B,GPU,我們可否將演示延後半小時？,通過,,58.23,1
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,現有模型,M2M100 418M,CPU,我們能否在半個小時內推回簡報?,未通過,未明確表達展示延後半小時,262.66,3
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,一般,Hy-MT3 7B,GPU,我們可以把示範延後半小時嗎？,通過,,125.07,3
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,一般,Hy-MT3 1.8B,GPU,我們能將演示時間推遲半小時嗎？,通過,,72.72,3
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,一般,Hy-MT2 1.8B,GPU,我們可以將演示時間倒退半小時嗎？,未通過,未明確表達展示延後半小時,59.12,3
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,一般,Qwen3.5 2B,GPU,我們可以把演示延後半小時嗎？,通過,,58.47,3
+E18,主測,時間日期,Can we push the demo back by half an hour?,可以把展示延後半小時嗎？,另測顯卡,M2M100 418M,GPU,我們可以推回半個小時的演示嗎?,未通過,未明確表達展示延後半小時,93.65,3
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,商務會議,Hy-MT3 7B,GPU,通話時間為臺北時間上午9點，而非東京時間。,通過,,157.34,1
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,商務會議,Hy-MT3 1.8B,GPU,會議時間為臺北時間上午9點，而非東京時間。,通過,,71.45,1
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,商務會議,Hy-MT2 1.8B,GPU,上午九點，時間是臺北時間，不是東京時間。,通過,,59.2,1
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,商務會議,Qwen3.5 2B,GPU,本次會議時間為臺北時間上午 9 時，非東京時間。,通過,,77.35,1
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,現有模型,M2M100 418M,CPU,"電話時間為9點,不是東京時間。",未通過,漏掉台北時間和上午,238.37,3
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,一般,Hy-MT3 7B,GPU,通話時間為臺北時間上午9點，而非東京時間。,通過,,151.8,3
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,一般,Hy-MT3 1.8B,GPU,通話時間為臺北時間上午九點，而非東京時間。,通過,,81.51,3
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,一般,Hy-MT2 1.8B,GPU,通話時間為臺北時間上午 9 點，而非東京時間。,通過,,73.86,3
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,一般,Qwen3.5 2B,GPU,電話時間為上午 9 點臺北時間，非東京時間。,通過,,90.52,3
+E19,主測,時間日期,"The call is at 9 a.m. Taipei time, not Tokyo time.",通話時間是台北時間上午九點，別看成東京時間。,另測顯卡,M2M100 418M,GPU,"電話時間為9點,不是東京時間。",未通過,漏掉台北時間和上午,101.1,3
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,商務會議,Hy-MT3 7B,GPU,我們每兩週一次於星期四開會，從下週開始。,通過,,188.03,1
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,商務會議,Hy-MT3 1.8B,GPU,我們從下週開始每兩個星期舉一次會議。,未通過,少了每逢星期四,73.17,1
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,商務會議,Hy-MT2 1.8B,GPU,我們下週起每兩個星期四舉行會議。,通過,,65.79,1
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,商務會議,Qwen3.5 2B,GPU,我們每週四週三，從下週開始。,未通過,星期與頻率不明,68.41,1
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,現有模型,M2M100 418M,CPU,"我們每週四都會見面,從下週開始。",未通過,未清楚表達從下週起隔週的星期四,231.0,3
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,一般,Hy-MT3 7B,GPU,我們每兩週一次在星期四見面，從下週開始。,通過,,179.23,3
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,一般,Hy-MT3 1.8B,GPU,我們每個週四見面，從下週開始。,未通過,未清楚表達從下週起隔週的星期四,69.22,3
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,一般,Hy-MT2 1.8B,GPU,我們每兩週四日會面，從下週開始。,未通過,未清楚表達從下週起隔週的星期四,62.74,3
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,一般,Qwen3.5 2B,GPU,我們每週四週二，從下週開始。,未通過,未清楚表達從下週起隔週的星期四,68.65,3
+E20,主測,時間日期,"We meet every other Thursday, starting next week.",從下週起，每隔一週的星期四開會。,另測顯卡,M2M100 418M,GPU,"我們會見每週四,從下週開始。",未通過,未清楚表達從下週起隔週的星期四,113.14,3
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,商務會議,Hy-MT3 7B,GPU,請於5月6日中午前將簽署後的副本寄回給我們。,通過,,193.82,1
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,商務會議,Hy-MT3 1.8B,GPU,請於5月6日中午前將簽署副本送回我們處。,通過,,84.84,1
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,商務會議,Hy-MT2 1.8B,GPU,請在5月6日中午前將簽署後的副本交回給我們。,通過,,81.01,1
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,商務會議,Qwen3.5 2B,GPU,請於 5 月 6 日中午 12 時前將簽署後的副本交回給我們。,通過,,106.43,1
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,現有模型,M2M100 418M,CPU,請在 5 月 6 日下午返回簽名副本。,未通過,把中午截止譯成下午,294.8,3
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,一般,Hy-MT3 7B,GPU,請於5月6日中午前將簽署後的副本寄回給我們。,通過,,197.46,3
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,一般,Hy-MT3 1.8B,GPU,請於5月6日中午前將簽署副本送回給我們。,通過,,88.67,3
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,一般,Hy-MT2 1.8B,GPU,請在5月6日中午前將簽署後的副本交回給我們。,通過,,80.71,3
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,一般,Qwen3.5 2B,GPU,請於 5 月 6 日中午 12 時前將簽署後的副本交回給我們。,通過,,102.68,3
+E21,主測,時間日期,Please have the signed copy back to us by noon on May 6.,請在五月六日中午前把簽好的那份交還給我們。,另測顯卡,M2M100 418M,GPU,請在5月6日下午返回簽名副本。,未通過,把中午截止譯成下午,117.3,3
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,商務會議,Hy-MT3 7B,GPU,我要到週五下午才會回到辦公室。,通過,,129.94,1
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,商務會議,Hy-MT3 1.8B,GPU,我將不會在週五下午之前回到辦公室。,通過,,73.04,1
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,商務會議,Hy-MT2 1.8B,GPU,我將在星期五下午之前不回來辦公室。,通過,,62.32,1
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,商務會議,Qwen3.5 2B,GPU,我將於本週五日下午回到辦公室。,通過,,56.47,1
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,現有模型,M2M100 418M,CPU,我不會在辦公室回來直到星期五下午。,通過,,213.17,3
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,一般,Hy-MT3 7B,GPU,我要到週五下午才會回到辦公室。,通過,,127.96,3
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,一般,Hy-MT3 1.8B,GPU,我直到週五下午才會回到辦公室。,通過,,69.22,3
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,一般,Hy-MT2 1.8B,GPU,我將在星期五下午之前不回來辦公室。,通過,,65.91,3
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,一般,Qwen3.5 2B,GPU,我將於本週五日下午回到辦公室。,通過,,54.28,3
+E22,主測,時間日期,I won't be back in the office until Friday afternoon.,我要到星期五下午才會回辦公室。,另測顯卡,M2M100 418M,GPU,我不會在辦公室回來直到星期五下午。,通過,,85.7,3
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,商務會議,Hy-MT3 7B,GPU,試辦專案將自4月3日起至4月14日止，含首尾兩日。,通過,,220.51,1
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,商務會議,Hy-MT3 1.8B,GPU,試點期間將從4月3日至4月14日，含首尾兩日。,通過,,92.83,1
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,商務會議,Hy-MT2 1.8B,GPU,飛行員將從4月3日持續至4月14日，包括首尾兩日。,未通過,本題預設為試辦計畫，譯文與飛行有關,90.81,1
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,商務會議,Qwen3.5 2B,GPU,試飛將於 4 月 3 日至 4 月 14 日（含）期間進行。,未通過,本題預設為試辦計畫，譯文與飛行有關,112.8,1
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,現有模型,M2M100 418M,CPU,"飛行員將於4月3日至4月14日開車,包括。",未通過,此處預設為試辦計畫，譯文成了人,333.99,3
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,一般,Hy-MT3 7B,GPU,試辦期間將自4月3日起至4月14日止，含首尾兩日。,通過,,209.83,3
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,一般,Hy-MT3 1.8B,GPU,導師將於4月3日至4月14日間執行，含首尾兩日。,未通過,此處預設為試辦計畫，譯文成了人,99.47,3
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,一般,Hy-MT2 1.8B,GPU,飛行員將從 4 月 3 日持續到 4 月 14 日，包括兩日。,未通過,此處預設為試辦計畫，譯文成了人,118.25,3
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,一般,Qwen3.5 2B,GPU,飛行員將於 4 月 3 日至 4 月 14 日（含）期間執行任務。,未通過,此處預設為試辦計畫，譯文成了人,123.83,3
+E23,主測,時間日期,"The pilot will run from April 3 through April 14, inclusive.",試辦從四月三日到四月十四日，起訖日都算在內。,另測顯卡,M2M100 418M,GPU,"飛行員將從4月3日至4月14日,包括。",未通過,此處預設為試辦計畫，譯文成了人,143.27,3
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,商務會議,Hy-MT3 7B,GPU,我們比原定時間落後兩週，但仍控制在預算範圍內。,通過,,186.22,1
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,商務會議,Hy-MT3 1.8B,GPU,我們比原訂時間遲了兩週，但仍仍在預算範圍內。,通過,,101.2,1
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,商務會議,Hy-MT2 1.8B,GPU,我們比原定計畫遲了兩週，但仍在預算範圍內。,通過,,88.9,1
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,商務會議,Qwen3.5 2B,GPU,目前進度已延後兩週，但仍在預算範圍內。,通過,,73.67,1
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,現有模型,M2M100 418M,CPU,"我們已經在時間表後兩週,但仍在預算範圍內。",通過,,291.12,3
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,一般,Hy-MT3 7B,GPU,我們比原定時程落後兩週，但仍控制在預算範圍內。,通過,,194.09,3
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,一般,Hy-MT3 1.8B,GPU,我們比原訂計畫遲了兩週，但仍仍在預算範圍內。,通過,,108.14,3
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,一般,Hy-MT2 1.8B,GPU,我們比計劃遲了兩週，但仍在預算範圍內。,通過,,84.08,3
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,一般,Qwen3.5 2B,GPU,我們已延後兩週，但仍在預算範圍內。,通過,,70.07,3
+E24,主測,時間日期,We're two weeks behind schedule but still within budget.,進度落後兩週，但仍在預算內。,另測顯卡,M2M100 418M,GPU,"我們已經兩個星期落後了,但仍在預算範圍內。",通過,,118.28,3
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",商務會議,Hy-MT3 7B,GPU,"報價為每座位每年 1,250 美元，不含稅。",通過,,209.11,1
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",商務會議,Hy-MT3 1.8B,GPU,"報價為每年每座 US$1,250，不含稅。",通過,,82.43,1
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",商務會議,Hy-MT2 1.8B,GPU,"該報價為每年每座位 1,250 美元，不含稅金。",通過,,84.75,1
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",商務會議,Qwen3.5 2B,GPU,"每座座位每年為 1,250 美元，不含稅。",通過,,81.11,1
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",現有模型,M2M100 418M,CPU,"該優惠為每座座位每年1250美元,除稅外。",未通過,報價被改為優惠,306.89,3
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",一般,Hy-MT3 7B,GPU,"費率為每座位每年 1,250 美元，不含稅。",通過,,193.56,3
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",一般,Hy-MT3 1.8B,GPU,"該報價為每年每座 1,250 美元，不含稅。",通過,,91.47,3
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",一般,Hy-MT2 1.8B,GPU,"該報價為每年每座位 1,250 美元，不含稅金。",通過,,86.13,3
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",一般,Qwen3.5 2B,GPU,"每座每年 1,250 美元（不含稅）。",通過,,76.09,3
+E25,主測,金額數字,"The quote is US$1,250 per seat per year, excluding tax.","報價是每個席位每年 1,250 美元，未含稅。",另測顯卡,M2M100 418M,GPU,"每座座位每年有1250美元,除稅外。",通過,,112.45,3
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,商務會議,Hy-MT3 7B,GPU,營收從150萬美元降至120萬美元。,通過,,155.14,1
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,商務會議,Hy-MT3 1.8B,GPU,收入從150萬美元降至120萬美元。,通過,,55.4,1
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,商務會議,Hy-MT2 1.8B,GPU,收入從150萬美元下降至120萬美元。,通過,,52.98,1
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,商務會議,Qwen3.5 2B,GPU,營收從 150 萬美元降至 120 萬美元。,通過,,86.44,1
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,現有模型,M2M100 418M,CPU,收入從150萬美元下降到120萬美元。,通過,,239.19,3
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,一般,Hy-MT3 7B,GPU,營收從150萬美元降至120萬美元。,通過,,150.43,3
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,一般,Hy-MT3 1.8B,GPU,收入從150萬降至120萬美元。,通過,,53.59,3
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,一般,Hy-MT2 1.8B,GPU,收入從150萬美元下降至120萬美元。,通過,,56.6,3
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,一般,Qwen3.5 2B,GPU,收入從 150 萬美元降至 120 萬美元。,通過,,90.15,3
+E26,主測,金額數字,Revenue fell from 1.5 million to 1.2 million dollars.,營收從 150 萬美元降至 120 萬美元。,另測顯卡,M2M100 418M,GPU,收入從150萬美元下降到120萬美元。,通過,,101.35,3
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,商務會議,Hy-MT3 7B,GPU,錯誤率下降0.5個百分點，降至2%。,通過,,148.21,1
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,商務會議,Hy-MT3 1.8B,GPU,錯誤率下降了0.5個百分點，降至2%。,通過,,79.45,1
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,商務會議,Hy-MT2 1.8B,GPU,錯誤率下降 0.5 個百分點，降至 2%。,通過,,80.63,1
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,商務會議,Qwen3.5 2B,GPU,錯誤率下降 0.5 個百分點，降至 2%。,通過,,85.57,1
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,現有模型,M2M100 418M,CPU,"錯誤率下降了0.5個百分點,達到2%。",通過,,289.62,3
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,一般,Hy-MT3 7B,GPU,錯誤率下降 0.5 百分點，降至 2%。,通過,,170.13,3
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,一般,Hy-MT3 1.8B,GPU,錯誤率下降了0.5個百分點，至2%。,通過,,79.08,3
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,一般,Hy-MT2 1.8B,GPU,錯誤率下降 0.5 個百分點，降至 2%。,通過,,84.62,3
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,一般,Qwen3.5 2B,GPU,錯誤率下降 0.5 個百分點，降至 2%。,通過,,82.95,3
+E27,主測,金額數字,"The error rate dropped by 0.5 percentage points, to 2%.",錯誤率下降 0.5 個百分點，降至 2%。,另測顯卡,M2M100 418M,GPU,"錯誤率下降了0.5個百分點,達到2%。",通過,,119.09,3
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,商務會議,Hy-MT3 7B,GPU,我們需要十五個授權，不是五十個。,通過,,128.53,1
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,商務會議,Hy-MT3 1.8B,GPU,我們需要十五個執照，不是五十個。,通過,,59.0,1
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,商務會議,Hy-MT2 1.8B,GPU,我們需要十五個執照，而非五十個。,通過,,52.49,1
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,商務會議,Qwen3.5 2B,GPU,我們需要十五張授權，而非五十張。,通過,,62.62,1
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,現有模型,M2M100 418M,CPU,"我們需要五十個許可證,而不是五十個。",未通過,把十五誤作五十,264.37,3
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,一般,Hy-MT3 7B,GPU,我們需要十五個授權，不是五十個。,通過,,127.47,3
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,一般,Hy-MT3 1.8B,GPU,我們需要十五個執照，不是五十個。,通過,,60.89,3
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,一般,Hy-MT2 1.8B,GPU,我們需要十五個執照，而非五十個。,通過,,58.15,3
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,一般,Qwen3.5 2B,GPU,我們需要十五張授權，而非五十張。,通過,,62.66,3
+E28,主測,金額數字,"We need fifteen licenses, not fifty.",我們需要十五份授權，不是五十份。,另測顯卡,M2M100 418M,GPU,"我們需要五十個許可證,而不是五十個。",未通過,把十五誤作五十,115.29,3
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,商務會議,Hy-MT3 7B,GPU,在十二張門票中，只有三張還沒被預訂。,未通過,本題指尚未結案的工單，未表達該意思,159.16,1
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,商務會議,Hy-MT3 1.8B,GPU,十二張票中，只有三張仍開放。,未通過,本題指尚未結案的工單，未表達該意思,62.4,1
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,商務會議,Hy-MT2 1.8B,GPU,十二張票中只有三張還有空位。,未通過,本題指尚未結案的工單，未表達該意思,54.77,1
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,商務會議,Qwen3.5 2B,GPU,其中十二張票中，僅有三張尚未售出。,未通過,本題指尚未結案的工單，未表達該意思,64.26,1
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,現有模型,M2M100 418M,CPU,"在12張門票中,只剩下3張門票。",未通過,本題指尚未結案的工單，未表達該意思,258.14,3
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,一般,Hy-MT3 7B,GPU,十二張門票中，只有三張還沒被領取。,未通過,本題指尚未結案的工單，未表達該意思,150.7,3
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,一般,Hy-MT3 1.8B,GPU,在十二張票中，只有三張仍開放。,未通過,本題指尚未結案的工單，未表達該意思,66.35,3
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,一般,Hy-MT2 1.8B,GPU,十二張票中，只有三張還有空位。,未通過,本題指尚未結案的工單，未表達該意思,62.51,3
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,一般,Qwen3.5 2B,GPU,其中十二張票中，僅有三張尚未售出。,未通過,本題指尚未結案的工單，未表達該意思,65.95,3
+E29,主測,金額數字,"Of the twelve tickets, only three are still open.",十二張工單中只剩三張尚未結案。,另測顯卡,M2M100 418M,GPU,"門票中,只有12張門票,只有3張門票。",未通過,本題指尚未結案的工單，未表達該意思,126.22,3
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,商務會議,Hy-MT3 7B,GPU,新計畫的費用是舊計畫的兩倍。,通過,,148.88,1
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,商務會議,Hy-MT3 1.8B,GPU,新計畫的費用是舊計畫的兩倍。,通過,,81.47,1
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,商務會議,Hy-MT2 1.8B,GPU,新計畫的費用是舊計畫的兩倍。,通過,,71.03,1
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,商務會議,Qwen3.5 2B,GPU,新計劃的費用是舊計劃的兩倍。,通過,,64.33,1
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,現有模型,M2M100 418M,CPU,新計劃的成本是舊計劃的兩倍。,通過,,201.44,3
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,一般,Hy-MT3 7B,GPU,新計畫的費用是舊計畫的兩倍。,通過,,147.54,3
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,一般,Hy-MT3 1.8B,GPU,新計畫的費用是舊計畫的兩倍。,通過,,83.83,3
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,一般,Hy-MT2 1.8B,GPU,新計畫的費用是舊計畫的兩倍。,通過,,72.52,3
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,一般,Qwen3.5 2B,GPU,新計劃的費用是舊計劃的兩倍。,通過,,63.29,3
+E30,主測,金額數字,The new plan costs twice as much as the old one.,新方案的費用是舊方案的兩倍。,另測顯卡,M2M100 418M,GPU,新計劃的成本是舊計劃的兩倍。,通過,,86.89,3
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,商務會議,Hy-MT3 7B,GPU,在第 95 百分位下，將延遲維持在 250 毫秒以下。,未通過,原文嚴格要求低於，以下或不超過可能包含上限,253.79,1
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,商務會議,Hy-MT3 1.8B,GPU,在第95百分位數下，延遲保持在250毫秒以下。,未通過,原文嚴格要求低於，以下或不超過可能包含上限,73.38,1
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,商務會議,Hy-MT2 1.8B,GPU,在 95 百分位點下，延遲必須低於 250 毫秒。,通過,,81.11,1
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,商務會議,Qwen3.5 2B,GPU,將 95 百分位下的延遲控制在 250 毫秒以下。,未通過,原文嚴格要求低於，以下可能包含上限,90.22,1
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,現有模型,M2M100 418M,CPU,在95%中保持延遲在250毫秒以下。,未通過,95% 和第 95 百分位的意思不同,232.35,3
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,一般,Hy-MT3 7B,GPU,在第 95 百分位下，將延遲維持在 250 毫秒以下。,未通過,原文嚴格要求低於，以下或不超過可能包含上限,253.88,3
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,一般,Hy-MT3 1.8B,GPU,在第95百分位數下，延遲保持在250毫秒以下。,未通過,原文嚴格要求低於，以下或不超過可能包含上限,76.87,3
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,一般,Hy-MT2 1.8B,GPU,將延遲保持在 95 分位數下不超過 250 毫秒。,未通過,原文嚴格要求低於，以下或不超過可能包含上限,82.53,3
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,一般,Qwen3.5 2B,GPU,95 百分位下之延遲應低於 250 毫秒。,通過,,87.14,3
+E31,主測,金額數字,Keep latency below 250 milliseconds at the 95th percentile.,讓第 95 百分位的延遲維持在 250 毫秒以下。,另測顯卡,M2M100 418M,GPU,在95%中保持延遲在250毫秒以下。,未通過,95% 和第 95 百分位的意思不同,99.42,3
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,商務會議,Hy-MT3 7B,GPU,對於訂購量至少 80 個的訂單，我們可提供 12% 的折扣。,通過,,262.52,1
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,商務會議,Hy-MT3 1.8B,GPU,我們可為至少80單位的訂單提供12%折扣。,通過,,73.56,1
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,商務會議,Hy-MT2 1.8B,GPU,我們可以為至少 80 件商品的訂單提供 12% 的折扣。,通過,,80.4,1
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,商務會議,Qwen3.5 2B,GPU,訂單數量達 80 件以上，可享 12% 折扣。,通過,,84.6,1
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,現有模型,M2M100 418M,CPU,"我們可以提供12%的折扣,至少80個單元的訂單。",通過,,305.65,3
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,一般,Hy-MT3 7B,GPU,訂購數量至少 80 件時，我們可提供 12% 的折扣。,通過,,223.48,3
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,一般,Hy-MT3 1.8B,GPU,我們可對至少 80 單位的訂單提供 12% 折扣。,通過,,89.98,3
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,一般,Hy-MT2 1.8B,GPU,我們可以為至少 80 件商品的訂單提供 12% 的折扣。,通過,,80.41,3
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,一般,Qwen3.5 2B,GPU,訂單數量達 80 件以上可享 12% 折扣。,通過,,82.11,3
+E32,主測,金額數字,We can offer a 12% discount on orders of at least 80 units.,訂購至少 80 件可享 12% 的折扣。,另測顯卡,M2M100 418M,GPU,"我們可以提供12%的折扣,至少80個單元的訂單。",通過,,132.91,3
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,商務會議,Hy-MT3 7B,GPU,我不認為我們應該取消這個專案。,通過,,138.53,1
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,商務會議,Hy-MT3 1.8B,GPU,我認為我們不應該取消這個專案。,通過,,69.92,1
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,商務會議,Hy-MT2 1.8B,GPU,我認為我們不應該取消這個專案。,通過,,62.54,1
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,商務會議,Qwen3.5 2B,GPU,我認為不應取消該專案。,通過,,44.98,1
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,現有模型,M2M100 418M,CPU,我不認為我們應該取消該專案。,通過,,184.63,3
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,一般,Hy-MT3 7B,GPU,我不認為我們應該取消這個專案。,通過,,133.77,3
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,一般,Hy-MT3 1.8B,GPU,我不認為我們應該取消這個專案。,通過,,68.01,3
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,一般,Hy-MT2 1.8B,GPU,我認為不應該取消這個專案。,通過,,58.2,3
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,一般,Qwen3.5 2B,GPU,我認為不應取消該專案。,通過,,47.44,3
+E33,主測,否定與條件,I don't think we should cancel the project.,我認為我們不應該取消這個專案。,另測顯卡,M2M100 418M,GPU,我不認為我們應該取消該專案。,通過,,80.54,3
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,商務會議,Hy-MT3 7B,GPU,除非客戶核准，否則不要發布更新。,通過,,133.17,1
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,商務會議,Hy-MT3 1.8B,GPU,除非客戶簽字確認，否則不要傳送更新。,通過,,80.2,1
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,商務會議,Hy-MT2 1.8B,GPU,除非客戶簽字，否則不要傳送更新。,通過,,64.7,1
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,商務會議,Qwen3.5 2B,GPU,除非客戶簽署確認，否則不得發貨更新。,未通過,把發佈更新當作出貨,63.66,1
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,現有模型,M2M100 418M,CPU,"不要傳送更新,除非客戶端登記。",未通過,客戶核准被譯成客戶端登記,229.23,3
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,一般,Hy-MT3 7B,GPU,除非客戶確認同意，否則不要傳送更新。,通過,,141.19,3
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,一般,Hy-MT3 1.8B,GPU,除非客戶簽字確認，否則不要傳送更新。,通過,,83.17,3
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,一般,Hy-MT2 1.8B,GPU,除非客戶簽字，否則不要傳送更新檔。,通過,,71.56,3
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,一般,Qwen3.5 2B,GPU,除非客戶簽署確認，否則請勿傳送更新。,通過,,64.82,3
+E34,主測,否定與條件,Don't ship the update unless the client signs off.,未經客戶核准，不要發佈更新。,另測顯卡,M2M100 418M,GPU,"不要傳送更新,除非客戶端登記。",未通過,客戶核准被譯成客戶端登記,98.25,3
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,商務會議,Hy-MT3 7B,GPU,您不必參加，但歡迎加入。,通過,,113.64,1
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,商務會議,Hy-MT3 1.8B,GPU,不必出席，但歡迎參與。,通過,,54.86,1
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,商務會議,Hy-MT2 1.8B,GPU,您不必參加，但歡迎參與。,通過,,56.54,1
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,商務會議,Qwen3.5 2B,GPU,您不必出席，但歡迎您參加。,通過,,57.11,1
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,現有模型,M2M100 418M,CPU,"你不需要參加,但你歡迎加入。",通過,,205.45,3
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,一般,Hy-MT3 7B,GPU,你不必參加，但歡迎加入。,通過,,109.49,3
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,一般,Hy-MT3 1.8B,GPU,不必出席，但歡迎加入。,通過,,52.16,3
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,一般,Hy-MT2 1.8B,GPU,您不必參加，但您可以隨意參與。,通過,,58.37,3
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,一般,Qwen3.5 2B,GPU,您不必出席，但歡迎您參加。,通過,,60.57,3
+E35,主測,否定與條件,"You don't have to attend, but you're welcome to join.",不強制出席，但歡迎參加。,另測顯卡,M2M100 418M,GPU,"你不需要參加,但你歡迎加入。",通過,,81.98,3
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,商務會議,Hy-MT3 7B,GPU,我們尚未排除延長試驗的可能性。,未通過,本題指延長試用，被當作延長試驗,111.84,1
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,商務會議,Hy-MT3 1.8B,GPU,我們尚未排除延長試驗的可能性。,未通過,本題指延長試用，被當作延長試驗,51.44,1
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,商務會議,Hy-MT2 1.8B,GPU,我們沒有排除延長試驗的選項。,未通過,本題指延長試用，未表達該意思,51.26,1
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,商務會議,Qwen3.5 2B,GPU,我們尚未排除延長審期的可能。,未通過,本題指延長試用，未表達該意思,53.48,1
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,現有模型,M2M100 418M,CPU,我們沒有決定延長審判。,未通過,本題指延長試用，被當作司法審理,203.9,3
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,一般,Hy-MT3 7B,GPU,我們尚未排除延長試驗的可能性。,未通過,本題指延長試用，被當作延長試驗,107.49,3
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,一般,Hy-MT3 1.8B,GPU,我們尚未排除延長審理的可能性。,未通過,本題指延長試用，被當作司法審理,55.29,3
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,一般,Hy-MT2 1.8B,GPU,我們尚未排除擴大審判的可能性。,未通過,本題指延長試用，被當作司法審理,59.75,3
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,一般,Qwen3.5 2B,GPU,我們尚未排除延長審判的可能性。,未通過,本題指延長試用，被當作司法審理,55.35,3
+E36,主測,否定與條件,We haven't ruled out extending the trial.,我們還沒排除延長試用期的可能。,另測顯卡,M2M100 418M,GPU,我們沒有決定延長審判。,未通過,本題指延長試用，被當作司法審理,73.76,3
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,商務會議,Hy-MT3 7B,GPU,僅完成培訓的承辦商才能進入現場。,通過,,145.11,1
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,商務會議,Hy-MT3 1.8B,GPU,僅限已完成培訓的承辦商可進入工地。,通過,,81.53,1
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,商務會議,Hy-MT2 1.8B,GPU,只有完成培訓的承包商才能進入現場。,通過,,59.92,1
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,商務會議,Qwen3.5 2B,GPU,僅完成訓練的承包商方可進入現場。,通過,,56.39,1
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,現有模型,M2M100 418M,CPU,只有完成培訓的承包商才能訪問該網站。,未通過,本題指實體場地，譯成了網站,249.74,3
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,一般,Hy-MT3 7B,GPU,僅完成訓練的承辦商才能進入現場。,通過,,146.29,3
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,一般,Hy-MT3 1.8B,GPU,僅有完成訓練的承辦商可進入該工地。,通過,,90.5,3
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,一般,Hy-MT2 1.8B,GPU,只有完成訓練的承包商才能進入場地。,通過,,63.5,3
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,一般,Qwen3.5 2B,GPU,僅完成訓練之承包商方可進入現場。,通過,,56.19,3
+E37,主測,否定與條件,Only contractors who completed training can access the site.,只有完成訓練的承包商能進入該場地。,另測顯卡,M2M100 418M,GPU,只有完成培訓的承包商才能訪問該網站。,未通過,本題指實體場地，譯成了網站,105.87,3
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,商務會議,Hy-MT3 7B,GPU,我不是說測試失敗了。我們只是還沒有得到結果而已。,通過,,195.73,1
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,商務會議,Hy-MT3 1.8B,GPU,我並非說測試失敗了，我們只是目前還沒有結果。,通過,,85.46,1
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,商務會議,Hy-MT2 1.8B,GPU,我並不是說測試失敗了。我們目前還沒有得到結果。,通過,,72.18,1
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,商務會議,Qwen3.5 2B,GPU,我並非表示測試失敗，只是目前尚未取得結果。,通過,,65.66,1
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,現有模型,M2M100 418M,CPU,"我不是說測試失敗了,我們還沒有結果。",通過,,240.19,3
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,一般,Hy-MT3 7B,GPU,我不是說測試失敗了。我們只是還沒有結果而已。,通過,,176.15,3
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,一般,Hy-MT3 1.8B,GPU,我不是說測驗失敗了。我們只是還沒有結果。,通過,,74.46,3
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,一般,Hy-MT2 1.8B,GPU,我並不是說測試失敗了。我們目前還沒有結果。,通過,,74.71,3
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,一般,Qwen3.5 2B,GPU,我並非表示測試失敗，只是目前尚未取得結果。,通過,,68.25,3
+E38,主測,否定與條件,I'm not saying the test failed. We just don't have the results yet.,我沒有說測試失敗，只是還沒拿到結果。,另測顯卡,M2M100 418M,GPU,"我不是說測試失敗了,我們還沒有結果。",通過,,99.09,3
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,商務會議,Hy-MT3 7B,GPU,如果兩個選項都行不通，我們就繼續沿用目前的計畫。,通過,,200.0,1
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,商務會議,Hy-MT3 1.8B,GPU,若兩個選項都無法奏效，我們將堅持現行計畫。,通過,,98.76,1
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,商務會議,Hy-MT2 1.8B,GPU,如果兩種選項都無法實施，我們將沿用現有的計畫。,通過,,76.06,1
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,商務會議,Qwen3.5 2B,GPU,若上述方案均無法達成，我們將繼續採用現行計劃。,通過,,73.37,1
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,現有模型,M2M100 418M,CPU,"如果沒有選項工作,我們將遵守當前計劃。",通過,,248.1,3
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,一般,Hy-MT3 7B,GPU,如果兩個選項都行不通，我們就繼續沿用目前的計畫。,通過,,192.21,3
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,一般,Hy-MT3 1.8B,GPU,若兩個選項都無法奏效，我們就會堅持現行計畫。,通過,,106.48,3
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,一般,Hy-MT2 1.8B,GPU,如果兩種選項都無法使用，我們將保持現有的計畫。,通過,,80.12,3
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,一般,Qwen3.5 2B,GPU,若上述方案均無法達成，我們將繼續採用現行計劃。,通過,,75.54,3
+E39,主測,否定與條件,"If neither option works, we'll stick with the current plan.",如果兩個選項都行不通，就維持現行計畫。,另測顯卡,M2M100 418M,GPU,"如果沒有選項工作,我們將遵守當前計劃。",通過,,105.45,3
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,商務會議,Hy-MT3 7B,GPU,只有在沒有變更的情況下，我們才能跳過審查。,通過,,170.8,1
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,商務會議,Hy-MT3 1.8B,GPU,只有沒有變更時，我們才能跳過審核。,通過,,70.69,1
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,商務會議,Hy-MT2 1.8B,GPU,只有沒有任何改動時，我們才能跳過審查。,通過,,65.46,1
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,商務會議,Qwen3.5 2B,GPU,除非有修改，否則可跳過審閱。,通過,,65.11,1
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,現有模型,M2M100 418M,CPU,我們只能在沒有變更的情況下放棄審查。,通過,,226.35,3
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,一般,Hy-MT3 7B,GPU,只有在沒有變更的情況下，我們才能跳過審核。,通過,,167.55,3
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,一般,Hy-MT3 1.8B,GPU,只有沒有變化時，我們才能跳過審核。,通過,,74.65,3
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,一般,Hy-MT2 1.8B,GPU,只有沒有改動時，我們才能跳過審查。,通過,,66.31,3
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,一般,Qwen3.5 2B,GPU,我們僅能跳過審閱，若無任何修改。,通過,,74.17,3
+E40,主測,否定與條件,We can skip the review only if there are no changes.,只有在沒有變更的情況下，才能跳過審查。,另測顯卡,M2M100 418M,GPU,我們只能在沒有變更的情況下放棄評論。,未通過,把審查譯成評論,99.31,3
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,商務會議,Hy-MT3 7B,GPU,如果 API 仍持續超時，請回滾此版本。,通過,,163.76,1
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,商務會議,Hy-MT3 1.8B,GPU,若 API 持續逾時，則回退釋出。,通過,,79.19,1
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,商務會議,Hy-MT2 1.8B,GPU,若 API 持續時鐘逾時，則回退發布行動。,未通過,把 API 逾時說成時鐘逾時,83.01,1
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,商務會議,Qwen3.5 2B,GPU,若 API 持續延遲，請回滾該版本。,未通過,一般延遲不一定是逾時,71.75,1
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,現有模型,M2M100 418M,CPU,"如果 API 保持時間停止,請重新啟動釋放。",未通過,逾時或回復版本的意思不明或相反,247.81,3
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,一般,Hy-MT3 7B,GPU,如果 API 持續超時，請回滾此版本。,通過,,160.67,3
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,一般,Hy-MT3 1.8B,GPU,若 API 持續逾時，則回退發布。,通過,,74.67,3
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,一般,Hy-MT2 1.8B,GPU,如果 API 持續時脫，則回退發布動作。,未通過,逾時或回復版本的意思不明或相反,74.3,3
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,一般,Qwen3.5 2B,GPU,若 API 持續延遲，請回滾該版本。,未通過,一般延遲不一定是逾時,73.44,3
+E41,主測,技術用語,Roll back the release if the API keeps timing out.,如果 API 持續逾時，就回復到上一版。,另測顯卡,M2M100 418M,GPU,"如果 API 繼續按時執行,則返回釋出。",未通過,逾時或回復版本的意思不明或相反,106.27,3
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,商務會議,Hy-MT3 7B,GPU,先部署到預產環境。目前先別動正式環境。,通過,,165.3,1
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,商務會議,Hy-MT3 1.8B,GPU,先部署到 staging。目前暫時不碰 production。,通過,,65.35,1
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,商務會議,Hy-MT2 1.8B,GPU,先將系統部署到預發環境中。目前不要對生產環境造成任何影響。,通過,,82.95,1
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,商務會議,Qwen3.5 2B,GPU,先部署至預覽環境，暫時別碰生產環境。,未通過,預覽環境不一定等同於發佈前的預備環境,72.84,1
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,現有模型,M2M100 418M,CPU,放下第一站 放下生產單獨。,未通過,兩個部署環境都沒有譯出,216.56,3
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,一般,Hy-MT3 7B,GPU,先部署到預產環境。目前先別動生產環境。,通過,,173.93,3
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,一般,Hy-MT3 1.8B,GPU,先部署到 staging。目前暫時不要碰 production。,通過,,68.72,3
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,一般,Hy-MT2 1.8B,GPU,先將其部署到 staging 環境。目前不要動產生環境。,未通過,正式環境譯為產生環境,69.54,3
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,一般,Qwen3.5 2B,GPU,先部署至預覽環境，暫時別碰生產環境。,未通過,預覽環境不一定等同於發佈前的預備環境,73.35,3
+E42,主測,技術用語,Deploy to staging first. Leave production alone for now.,先部署到預備環境，正式環境暫時不要動。,另測顯卡,M2M100 418M,GPU,放下第一站 放下生產單獨。,未通過,兩個部署環境都沒有譯出,92.01,3
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,商務會議,Hy-MT3 7B,GPU,測試通過後，請合併這個 pull request。,通過,,151.3,1
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,商務會議,Hy-MT3 1.8B,GPU,請在測試通過後合併拉取請求。,通過,,69.85,1
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,商務會議,Hy-MT2 1.8B,GPU,測試通過後，請合併 pull request。,通過,,56.42,1
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,商務會議,Qwen3.5 2B,GPU,測試通過後，請合併該拉取請求。,通過,,66.87,1
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,現有模型,M2M100 418M,CPU,請在測試通過後將拖請求合併。,未通過,拖請求難以辨識,230.61,3
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,一般,Hy-MT3 7B,GPU,測試通過後，請合併這個 pull request。,通過,,149.21,3
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,一般,Hy-MT3 1.8B,GPU,請在測試通過後合併 Pull Request。,通過,,64.85,3
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,一般,Hy-MT2 1.8B,GPU,請在測試通過後合併 pull request。,通過,,58.45,3
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,一般,Qwen3.5 2B,GPU,測試通過後，請合併此個拉取請求。,通過,,66.45,3
+E43,主測,技術用語,Please merge the pull request after the tests pass.,測試通過後請合併這個拉取請求。,另測顯卡,M2M100 418M,GPU,請在測試通過後將提取請求合併。,通過,,106.17,3
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,商務會議,Hy-MT3 7B,GPU,備份執行期間，資料庫為唯讀模式。,通過,,150.46,1
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,商務會議,Hy-MT3 1.8B,GPU,備份進行時，資料庫為唯讀模式。,通過,,73.11,1
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,商務會議,Hy-MT2 1.8B,GPU,備份進行中時，資料庫為唯讀模式。,通過,,68.29,1
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,商務會議,Qwen3.5 2B,GPU,資料庫在備份執行期間為只讀模式。,通過,,66.25,1
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,現有模型,M2M100 418M,CPU,資料庫僅在備份執行時進行閱讀。,未通過,沒有譯出唯讀狀態,220.87,3
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,一般,Hy-MT3 7B,GPU,備份執行期間，資料庫為唯讀模式。,通過,,151.2,3
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,一般,Hy-MT3 1.8B,GPU,備份進行中時，資料庫為唯讀模式。,通過,,76.18,3
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,一般,Hy-MT2 1.8B,GPU,備份進行中時，資料庫為唯讀模式。,通過,,66.25,3
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,一般,Qwen3.5 2B,GPU,資料庫在備份執行期間為只讀模式。,通過,,65.39,3
+E44,主測,技術用語,The database is read-only while the backup is running.,備份期間資料庫為唯讀狀態。,另測顯卡,M2M100 418M,GPU,資料庫僅在備份執行時進行閱讀。,未通過,沒有譯出唯讀狀態,92.09,3
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,商務會議,Hy-MT3 7B,GPU,此錯誤僅在兩名使用者編輯同一列時才會出現。,通過,,183.57,1
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,商務會議,Hy-MT3 1.8B,GPU,錯誤僅在兩名使用者編輯同一行時才會顯現。,通過,,97.42,1
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,商務會議,Hy-MT2 1.8B,GPU,同一行被兩個使用者編輯時才會出現錯誤。,通過,,83.04,1
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,商務會議,Qwen3.5 2B,GPU,該錯誤僅在兩個使用者同時編輯同一行時才會出現。,通過,,80.42,1
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,現有模型,M2M100 418M,CPU,"錯誤只會出現,當兩個使用者編輯相同行時。",通過,,311.75,3
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,一般,Hy-MT3 7B,GPU,此錯誤僅在兩名使用者編輯同一列時才會出現。,通過,,176.17,3
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,一般,Hy-MT3 1.8B,GPU,此錯誤僅在兩名使用者編輯同一行時才會顯現。,通過,,102.97,3
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,一般,Hy-MT2 1.8B,GPU,當兩個使用者同時編輯同一行時，錯誤才會出現。,通過,,92.32,3
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,一般,Qwen3.5 2B,GPU,該錯誤僅在兩個使用者同時編輯同一行時才會出現。,通過,,74.81,3
+E45,主測,技術用語,The bug only shows up when two users edit the same row.,只有兩個使用者編輯同一列時才會出現這個錯誤。,另測顯卡,M2M100 418M,GPU,"錯誤只會出現,當兩個使用者編輯相同行時。",通過,,129.67,3
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,商務會議,Hy-MT3 7B,GPU,在我們將記憶體加倍後，快取命中率有所提升。,通過,,158.75,1
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,商務會議,Hy-MT3 1.8B,GPU,我們將記憶體加倍後，快取命中率有所提升。,通過,,79.74,1
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,商務會議,Hy-MT2 1.8B,GPU,記憶體容量增加兩倍後，快取命中率有所提升。,未通過,增加兩倍可能被解讀為變成三倍,69.94,1
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,商務會議,Qwen3.5 2B,GPU,我們增加記憶體後，cache hit rate 有所提升。,未通過,遺漏容量加倍的數量關係,67.84,1
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,現有模型,M2M100 418M,CPU,儲存速度在我們記憶力翻倍後改進。,未通過,把快取命中率與記憶體都翻錯,257.41,3
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,一般,Hy-MT3 7B,GPU,在我們將記憶體加倍後，快取命中率有所提升。,通過,,163.9,3
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,一般,Hy-MT3 1.8B,GPU,在將記憶體加倍後，快取命中率有所提升。,通過,,79.04,3
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,一般,Hy-MT2 1.8B,GPU,記憶體大小加倍後，快取命中率有所提升。,通過,,67.35,3
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,一般,Qwen3.5 2B,GPU,增加記憶體後，快取命中率有所提升。,未通過,遺漏容量加倍的數量關係,59.73,3
+E46,主測,技術用語,The cache hit rate improved after we doubled the memory.,把記憶體加倍後，快取命中率提高了。,另測顯卡,M2M100 418M,GPU,儲存速度在我們記憶力翻了一番後改進。,未通過,把快取命中率與記憶體都翻錯,119.93,3
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,商務會議,Hy-MT3 7B,GPU,請將 ticket AB-204 分派給 Mina，並在電子郵件中抄送 Alex。,通過,,251.81,1
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,商務會議,Hy-MT3 1.8B,GPU,請將工單AB-204指派給Mina，並在電子郵件中抄送Alex。,通過,,107.07,1
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,商務會議,Hy-MT2 1.8B,GPU,將票號 AB-204 分配給 Mina，並在電子郵件中抄送 Alex。,通過,,94.59,1
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,商務會議,Qwen3.5 2B,GPU,請將工單 AB-204 指派給 Mina，並將 Alex 加入抄送。,通過,,102.64,1
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,現有模型,M2M100 418M,CPU,請將 AB-204 門票交給 Mina 並將 Alex 複製到電子郵件中。,未通過,未能表達寄送副本給 Alex,413.98,3
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,一般,Hy-MT3 7B,GPU,請將票單 AB-204 分派給 Mina，並在電子郵件中抄送 Alex。,通過,,251.67,3
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,一般,Hy-MT3 1.8B,GPU,請將票號AB-204指派給Mina，並在電子郵件中複製Alex。,未通過,未能表達寄送副本給 Alex,111.05,3
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,一般,Hy-MT2 1.8B,GPU,請將 AB-204 專案分配給 Mina，並在電子郵件中抄送 Alex。,未通過,把工單當作專案,102.56,3
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,一般,Qwen3.5 2B,GPU,請將工單 AB-204 指派給 Mina，並將 Alex 加入郵件抄送。,通過,,99.77,3
+E47,主測,技術用語,Please assign ticket AB-204 to Mina and copy Alex on the email.,請將工單 AB-204 指派給 Mina，並寄送副本給 Alex。,另測顯卡,M2M100 418M,GPU,請將 AB-204 門票交給 Mina 並在電子郵件中複製 Alex。,未通過,未能表達寄送副本給 Alex,163.5,3
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,商務會議,Hy-MT3 7B,GPU,伺服器已啟動，但儀錶板仍顯示為停機。,通過,,174.76,1
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,商務會議,Hy-MT3 1.8B,GPU,伺服器已復原，但控制面板仍顯示其為未開機狀態。,通過,,93.35,1
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,商務會議,Hy-MT2 1.8B,GPU,伺服器已開機，但控制面板仍顯示為關機狀態。,通過,,73.67,1
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,商務會議,Qwen3.5 2B,GPU,伺服器已上線，但儀錶板仍顯示為中斷。,通過,,75.43,1
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,現有模型,M2M100 418M,CPU,"伺服器在上方,但磁碟仍然顯示它在下方。",未通過,上線和離線被譯成空間方向,288.07,3
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,一般,Hy-MT3 7B,GPU,伺服器已啟動，但儀錶板仍顯示為停機。,通過,,169.58,3
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,一般,Hy-MT3 1.8B,GPU,伺服器已復原，但控制面板仍顯示其為未開機狀態。,通過,,94.19,3
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,一般,Hy-MT2 1.8B,GPU,伺服器已開機，但控制面板仍顯示為關機狀態。,通過,,76.93,3
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,一般,Qwen3.5 2B,GPU,伺服器已上線，但儀錶板仍顯示為中斷。,通過,,79.2,3
+E48,主測,技術用語,"The server is up, but the dashboard still shows it as down.",伺服器正在運作，但儀表板仍顯示它已離線。,另測顯卡,M2M100 418M,GPU,"伺服器在上方,但磁碟仍然顯示它在下方。",未通過,上線和離線被譯成空間方向,123.59,3
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,商務會議,Hy-MT3 7B,GPU,聲音中斷了，可以再說一次嗎？,通過,,135.82,1
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,商務會議,Hy-MT3 1.8B,GPU,因為聲音斷了，可以請您再試一次嗎？,通過,,84.63,1
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,商務會議,Hy-MT2 1.8B,GPU,聲音有斷斷續續的問題，可以請您再說一次嗎？,通過,,92.3,1
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,商務會議,Qwen3.5 2B,GPU,請再試一次，聲音似乎有斷續。,通過,,63.72,1
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,現有模型,M2M100 418M,CPU,"因為聲音已經消失了,我可以再問一下。",未通過,沒有清楚表達請對方再說一次,246.52,3
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,一般,Hy-MT3 7B,GPU,音訊中斷了，可以再說一次嗎？,通過,,131.76,3
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,一般,Hy-MT3 1.8B,GPU,因為聲音有斷裂，可以請您再試一次嗎？,通過,,91.49,3
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,一般,Hy-MT2 1.8B,GPU,聲音有斷斷續續的，可以請您再試一次嗎？,通過,,92.35,3
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,一般,Qwen3.5 2B,GPU,請再試一次，聲音似乎有斷續。,通過,,63.97,3
+J01,主測,日文,音声が途切れているので、もう一度お願いできますか。,聲音斷斷續續，可以請你再說一次嗎？,另測顯卡,M2M100 418M,GPU,"因為聲音已經消失了,我可以再問一下。",未通過,沒有清楚表達請對方再說一次,106.72,3
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,商務會議,Hy-MT3 7B,GPU,能否請您分享畫面？,通過,,86.17,1
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,商務會議,Hy-MT3 1.8B,GPU,能否共享畫面？,通過,,40.92,1
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,商務會議,Hy-MT2 1.8B,GPU,可以分享畫面嗎？,通過,,43.8,1
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,商務會議,Qwen3.5 2B,GPU,畫面を共有していただけますか。,未通過,仍是日文,53.13,1
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,現有模型,M2M100 418M,CPU,你可以分享螢幕嗎?,通過,,139.95,3
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,一般,Hy-MT3 7B,GPU,可以分享畫面嗎？,通過,,74.66,3
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,一般,Hy-MT3 1.8B,GPU,可以分享畫面嗎？,通過,,50.58,3
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,一般,Hy-MT2 1.8B,GPU,可以分享畫面嗎？,通過,,56.2,3
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,一般,Qwen3.5 2B,GPU,畫面を共有していただけますか。,未通過,仍是日文,49.73,3
+J02,主測,日文,画面を共有していただけますか。,可以請你分享畫面嗎？,另測顯卡,M2M100 418M,GPU,你可以分享螢幕嗎?,通過,,62.32,3
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,商務會議,Hy-MT3 7B,GPU,會議於下午三點開始。,通過,,105.54,1
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,商務會議,Hy-MT3 1.8B,GPU,會議於下午三時開始。,通過,,48.28,1
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,商務會議,Hy-MT2 1.8B,GPU,會議於下午三點開始。,通過,,42.68,1
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,商務會議,Qwen3.5 2B,GPU,會議將於下午三時開始。,通過,,53.2,1
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,現有模型,M2M100 418M,CPU,會議將於下午三點開始。,通過,,171.03,3
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,一般,Hy-MT3 7B,GPU,會議於下午三點開始。,通過,,103.11,3
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,一般,Hy-MT3 1.8B,GPU,會議於下午三時開始。,通過,,49.77,3
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,一般,Hy-MT2 1.8B,GPU,會議於下午三點開始。,通過,,43.79,3
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,一般,Qwen3.5 2B,GPU,會議於下午三時開始。,通過,,51.92,3
+J03,主測,日文,会議は午後三時に始まります。,會議在下午三點開始。,另測顯卡,M2M100 418M,GPU,會議將於下午3點開始。,通過,,73.81,3
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,商務會議,Hy-MT3 7B,GPU,可以把會議從星期五提前到星期四嗎？,通過,,129.71,1
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,商務會議,Hy-MT3 1.8B,GPU,能否將協商時間提前至星期五至星期四？,未通過,提前的方向不明,64.04,1
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,商務會議,Hy-MT2 1.8B,GPU,能否將會議時間從星期五提前至星期四？,通過,,56.16,1
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,商務會議,Qwen3.5 2B,GPU,可否將原定於週五至週日的會議提前至週四進行？,未通過,新增了至週日的期間,81.52,1
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,現有模型,M2M100 418M,CPU,能否在星期五至星期四前進?,未通過,未能明確表達從週五提前到週四,254.41,3
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,一般,Hy-MT3 7B,GPU,可以把會議從週五提前到週四嗎？,通過,,128.58,3
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,一般,Hy-MT3 1.8B,GPU,能否將會議提前至星期五至星期四？,未通過,未能明確表達從週五提前到週四,61.77,3
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,一般,Hy-MT2 1.8B,GPU,可以將會議從星期五提前到星期四嗎？,通過,,59.15,3
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,一般,Qwen3.5 2B,GPU,金曜日から木曜日まで前倒し可能ですか？,未通過,仍是日文,70.0,3
+J04,主測,日文,打ち合わせを金曜日から木曜日に前倒しできますか。,會議可以從星期五提前到星期四嗎？,另測顯卡,M2M100 418M,GPU,能否在星期五至星期四前進?,未通過,未能明確表達從週五提前到週四,108.29,3
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,商務會議,Hy-MT3 7B,GPU,若能在本月底前收到報價，將十分感謝。,通過,,147.28,1
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,商務會議,Hy-MT3 1.8B,GPU,若能於本月底前收到報價，將會很有幫助。,通過,,81.53,1
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,商務會議,Hy-MT2 1.8B,GPU,在本月底之前能收到報價就非常好了。,通過,,58.26,1
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,商務會議,Qwen3.5 2B,GPU,本月底までのお見積もりをいただければ幸いです。,未通過,仍是日文,62.95,1
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,現有模型,M2M100 418M,CPU,"到本月底之前,我可以預算。",未通過,沒有譯出希望收到報價,246.19,3
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,一般,Hy-MT3 7B,GPU,若能在本月底前收到報價，將十分感謝。,通過,,144.31,3
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,一般,Hy-MT3 1.8B,GPU,若能於本月底前收到報價，將會很有幫助。,通過,,84.5,3
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,一般,Hy-MT2 1.8B,GPU,希望在本月底之前能收到報價，將會很有幫助。,通過,,77.71,3
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,一般,Qwen3.5 2B,GPU,本月底までのお見積もりのご提供をありがとうございます。,未通過,仍是日文，還把請求改為致謝,65.31,3
+J05,主測,日文,今月末までにお見積もりをいただけると助かります。,如果能在本月底前收到報價就太好了。,另測顯卡,M2M100 418M,GPU,"到本月底之前,我可以預算。",未通過,沒有譯出希望收到報價,105.41,3
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,商務會議,Hy-MT3 7B,GPU,下週一為假日，所以我們改到星期二吧。,通過,,142.3,1
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,商務會議,Hy-MT3 1.8B,GPU,下週星期一為公休日，我們就改到星期二吧。,通過,,76.2,1
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,商務會議,Hy-MT2 1.8B,GPU,下週的星期一為法定假日，因此改在星期二舉行吧。,通過,,69.7,1
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,商務會議,Qwen3.5 2B,GPU,來週的星期一為祝日，建議改為星期二。,通過,,66.69,1
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,現有模型,M2M100 418M,CPU,"下週一是假日,所以我們要在週二改變。",未通過,改到週二與在週二更改含義不同,265.85,3
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,一般,Hy-MT3 7B,GPU,下週一為假日，那就改到星期二吧。,通過,,136.26,3
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,一般,Hy-MT3 1.8B,GPU,下週的星期一為公休日，我們就改到星期二吧。,通過,,80.36,3
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,一般,Hy-MT2 1.8B,GPU,下週的星期一為節日，因此改在星期二進行。,通過,,64.16,3
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,一般,Qwen3.5 2B,GPU,來週的週一為祝日，因此改為週二。,通過,,76.71,3
+J06,主測,日文,来週の月曜日は祝日なので、火曜日に変更しましょう。,下週一是假日，改到星期二吧。,另測顯卡,M2M100 418M,GPU,"下週一是假期,所以我們要在週二改變。",未通過,改到週二與在週二更改含義不同,119.01,3
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,商務會議,Hy-MT3 7B,GPU,本次預算含稅上限為十五萬日圓。,通過,,130.79,1
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,商務會議,Hy-MT3 1.8B,GPU,本次預算為含稅價格，上限為十五萬日圓。,通過,,94.04,1
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,商務會議,Hy-MT2 1.8B,GPU,本次預算包含稅金後，上限為十五萬日圓。,通過,,73.24,1
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,商務會議,Qwen3.5 2B,GPU,本次預算為含稅上限為十五萬元。,未通過,缺少日圓的幣別,62.76,1
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,現有模型,M2M100 418M,CPU,"這一次的預算,稅收上限為15萬英鎊。",未通過,幣別和含稅預算上限有誤,294.37,3
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,一般,Hy-MT3 7B,GPU,本次預算含稅上限為十五萬日圓。,通過,,127.8,3
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,一般,Hy-MT3 1.8B,GPU,本次預算為含稅價格，上限為十五萬日圓。,通過,,97.9,3
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,一般,Hy-MT2 1.8B,GPU,本次的預算包含稅金後，上限為十五萬日圓。,通過,,78.8,3
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,一般,Qwen3.5 2B,GPU,本次預算為含稅上限為十五萬元。,未通過,缺少日圓的幣別,61.62,3
+J07,主測,日文,今回の予算は税込みで上限が十五万円です。,本次預算含稅上限為十五萬日圓。,另測顯卡,M2M100 418M,GPU,"這一次的預算,稅收上限為15萬英鎊。",未通過,幣別和含稅預算上限有誤,123.9,3
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,商務會議,Hy-MT3 7B,GPU,參加者原訂為二十人，實際卻是十二人。,通過,,161.46,1
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,商務會議,Hy-MT3 1.8B,GPU,參加者原本預計有二十人，實際則為十二人。,通過,,86.74,1
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,商務會議,Hy-MT2 1.8B,GPU,參加人數預計為二十人，實際則為十二人。,通過,,73.88,1
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,商務會議,Qwen3.5 2B,GPU,出席者原本預定為二十人，實際上有十二人參加。,通過,,73.21,1
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,現有模型,M2M100 418M,CPU,"參加者計劃是二十人,但實際上是十二人。",通過,,302.82,3
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,一般,Hy-MT3 7B,GPU,參加者原訂為二十人，實際卻是十二人。,通過,,161.92,3
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,一般,Hy-MT3 1.8B,GPU,參加者原本預計有二十人，實際則為十二人。,通過,,87.99,3
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,一般,Hy-MT2 1.8B,GPU,參加者預計有二十人，但實際只有十二人。,通過,,72.13,3
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,一般,Qwen3.5 2B,GPU,參加者原定為二十人，實際上是十二人。,通過,,69.58,3
+J08,主測,日文,参加者は二十人の予定でしたが、実際は十二人でした。,原定有二十人參加，實際有十二人。,另測顯卡,M2M100 418M,GPU,"參加者計劃是二十人,但實際上是十二人。",通過,,131.63,3
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,商務會議,Hy-MT3 7B,GPU,不一定需要立刻決定。,通過,,79.16,1
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,商務會議,Hy-MT3 1.8B,GPU,並非一定需要立即決定。,通過,,48.16,1
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,商務會議,Hy-MT2 1.8B,GPU,不必一定立刻做出決定。,通過,,40.78,1
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,商務會議,Qwen3.5 2B,GPU,不必立即決定。,通過,,41.09,1
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,現有模型,M2M100 418M,CPU,你不必立即做出決定。,通過,,144.99,3
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,一般,Hy-MT3 7B,GPU,不一定非得馬上決定。,通過,,93.3,3
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,一般,Hy-MT3 1.8B,GPU,並非一定需要立即做決定。,通過,,52.75,3
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,一般,Hy-MT2 1.8B,GPU,不一定需要立刻決定。,通過,,38.86,3
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,一般,Qwen3.5 2B,GPU,不必立即決定。,通過,,41.65,3
+J09,主測,日文,必ずしも今すぐ決める必要はありません。,不一定需要現在立刻決定。,另測顯卡,M2M100 418M,GPU,現在不一定要立即決定。,通過,,68.5,3
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,商務會議,Hy-MT3 7B,GPU,在獲得核准之前，請勿公開。,通過,,124.34,1
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,商務會議,Hy-MT3 1.8B,GPU,請在獲得批准之前不要公開。,通過,,56.3,1
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,商務會議,Hy-MT2 1.8B,GPU,在獲得認可之前，請不要公開。,通過,,55.9,1
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,商務會議,Qwen3.5 2B,GPU,承認が下るまで、公開しないでください。,未通過,仍是日文,60.42,1
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,現有模型,M2M100 418M,CPU,"請不要公開,直到批准結束。",未通過,原文是獲得核准為止,199.95,3
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,一般,Hy-MT3 7B,GPU,在獲得核准之前，請勿公開。,通過,,121.1,3
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,一般,Hy-MT3 1.8B,GPU,請在獲得認可之前不要公開。,通過,,63.64,3
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,一般,Hy-MT2 1.8B,GPU,在得到認可之前，請不要公開。,通過,,54.62,3
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,一般,Qwen3.5 2B,GPU,承認が下るまで、公開しないでください。,未通過,仍是日文,60.81,3
+J10,主測,日文,承認が下りるまでは公開しないでください。,核准之前請勿公開。,另測顯卡,M2M100 418M,GPU,"請不要公開,直到批准結束。",未通過,原文是獲得核准為止,86.38,3
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,商務會議,Hy-MT3 7B,GPU,雖然已經進行了討論，但並未決定採用。,通過,,183.17,1
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,商務會議,Hy-MT3 1.8B,GPU,已進行過討論，但並非已確定採用。,通過,,74.5,1
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,商務會議,Hy-MT2 1.8B,GPU,已經進行過審議，但還沒有確定採用決定。,通過,,74.23,1
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,商務會議,Qwen3.5 2B,GPU,經討論，尚未確定採用。,通過,,50.39,1
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,現有模型,M2M100 418M,CPU,"我已經考慮了,但招聘並未確定。",未通過,本題指採用方案，譯成招聘,216.14,3
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,一般,Hy-MT3 7B,GPU,雖然已經考慮過了，但並未決定採用。,通過,,170.47,3
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,一般,Hy-MT3 1.8B,GPU,已進行過討論，但並非已確定採用。,通過,,76.09,3
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,一般,Hy-MT2 1.8B,GPU,已經進行過考量，但還沒有確定採用。,通過,,65.32,3
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,一般,Qwen3.5 2B,GPU,検討しましたが、採用は決まっていません。,未通過,仍是日文,56.78,3
+J11,主測,日文,検討はしましたが、採用が決まったわけではありません。,我們考慮過，但尚未決定採用。,另測顯卡,M2M100 418M,GPU,"我已經考慮了,但招聘並未確定。",未通過,本題指採用方案，譯成招聘,94.23,3
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,商務會議,Hy-MT3 7B,GPU,那件事我會先帶回公司內部加以檢討。,通過,,151.66,1
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,商務會議,Hy-MT3 1.8B,GPU,該事宜將回報給內部進行審議。,通過,,67.47,1
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,商務會議,Hy-MT2 1.8B,GPU,那個議題會先帶回公司內部進行討論。,通過,,67.09,1
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,商務會議,Qwen3.5 2B,GPU,此事將暫存於社內，待再行審議。,未通過,新增暫存的意思,68.05,1
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,現有模型,M2M100 418M,CPU,"我會把這件事帶回公司,然後考慮一下。",通過,,231.66,3
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,一般,Hy-MT3 7B,GPU,那件事我會先帶回公司內部加以檢討。,通過,,144.85,3
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,一般,Hy-MT3 1.8B,GPU,該事宜會先帶回內部進行審議。,通過,,70.83,3
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,一般,Hy-MT2 1.8B,GPU,那個議題會先帶回公司內部討論。,通過,,68.01,3
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,一般,Qwen3.5 2B,GPU,該件將暫存於社內，待後再行審議。,未通過,新增暫存的意思,74.37,3
+J12,主測,日文,その件は一度社内に持ち帰って検討します。,這件事我會帶回公司內部討論。,另測顯卡,M2M100 418M,GPU,"我會把這件事帶回公司,然後考慮一下。",通過,,98.77,3
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,商務會議,Hy-MT3 7B,GPU,我會代替田中先生負責記錄會議紀要。,通過,,156.98,1
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,商務會議,Hy-MT3 1.8B,GPU,我會代替田中先生整理會議記錄。,通過,,69.04,1
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,商務會議,Hy-MT2 1.8B,GPU,田中先生，由我來記錄會議記錄吧。,未通過,向田中說話，未傳達代替田中,73.81,1
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,商務會議,Qwen3.5 2B,GPU,田中先生の代わりに私が議事録を取ります。,未通過,仍是日文,63.86,1
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,現有模型,M2M100 418M,CPU,我將取代田田的議程。,未通過,姓名和會議紀錄有誤,185.47,3
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,一般,Hy-MT3 7B,GPU,我會代替田中先生記錄會議紀要。,通過,,134.3,3
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,一般,Hy-MT3 1.8B,GPU,由我代替田中先生處理議事錄。,通過,,69.1,3
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,一般,Hy-MT2 1.8B,GPU,我會代替田中先生記錄議事錄。,通過,,63.19,3
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,一般,Qwen3.5 2B,GPU,田中君の代わりに私が議事録を取ります。,未通過,仍是日文,66.91,3
+J13,主測,日文,田中さんの代わりに私が議事録を取ります。,我會代替田中做會議紀錄。,另測顯卡,M2M100 418M,GPU,我將取代田田的議程。,未通過,姓名和會議紀錄有誤,80.76,3
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,商務會議,Hy-MT3 7B,GPU,請在測試結束後，再將變更反映至正式環境。,通過,,184.72,1
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,商務會議,Hy-MT3 1.8B,GPU,請在測試完成後再將其反映到實際環境中。,通過,,77.53,1
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,商務會議,Hy-MT2 1.8B,GPU,對本生產環境的影響請在測試完成後再進行。,未通過,未清楚表達將變更套用到正式環境,66.9,1
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,商務會議,Qwen3.5 2B,GPU,本番環境への反映はテスト終了後にご確認ください。,未通過,仍是日文,71.79,1
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,現有模型,M2M100 418M,CPU,請在測試結束後對環境進行反映。,未通過,未清楚表達套用變更至正式環境,219.19,3
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,一般,Hy-MT3 7B,GPU,請在測試結束後，再反映至本番環境。,未通過,未清楚表達套用變更至正式環境,164.34,3
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,一般,Hy-MT3 1.8B,GPU,請在測試結束後再處理對本番環境的反映。,未通過,未清楚表達套用變更至正式環境,84.33,3
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,一般,Hy-MT2 1.8B,GPU,此次環境的反映請在測試完成後再處理。,未通過,未清楚表達套用變更至正式環境,65.53,3
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,一般,Qwen3.5 2B,GPU,本番環境への反映はテスト終了後にご確認お願いいたします。,未通過,仍是日文,72.85,3
+J14,主測,日文,本番環境への反映はテストが終わってからお願いします。,請等測試結束再將變更套用至正式環境。,另測顯卡,M2M100 418M,GPU,請在測試結束後對環境進行反映。,未通過,未清楚表達套用變更至正式環境,92.92,3
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,商務會議,Hy-MT3 7B,GPU,已更換附件，請刪除之前的郵件。,通過,,148.35,1
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,商務會議,Hy-MT3 1.8B,GPU,已更換附件檔案，請刪除之前的郵件。,通過,,81.3,1
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,商務會議,Hy-MT2 1.8B,GPU,附上檔案後，請刪除之前的郵件。,未通過,把已更換附件說成附上檔案後,67.82,1
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,商務會議,Qwen3.5 2B,GPU,附件を添付いたしましたので、前のメールは破棄してください。,未通過,仍是日文,72.17,1
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,現有模型,M2M100 418M,CPU,"已更換附件檔案,請刪除以前的電子郵件。",通過,,304.42,3
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,一般,Hy-MT3 7B,GPU,已更換附件，請刪除之前的郵件。,通過,,146.98,3
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,一般,Hy-MT3 1.8B,GPU,因為已更換附件檔案，請刪除之前的郵件。,通過,,92.68,3
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,一般,Hy-MT2 1.8B,GPU,已更換附件檔案，請刪除之前的郵件。,通過,,72.33,3
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,一般,Qwen3.5 2B,GPU,添付ファイルを差し替えたので、前のメールは破棄してください。,未通過,仍是日文,75.52,3
+J15,主測,日文,添付ファイルを差し替えたので、前のメールは破棄してください。,我已更換附件，請刪除前一封電子郵件。,另測顯卡,M2M100 418M,GPU,"已更換附件檔案,請刪除以前的電子郵件。",通過,,124.16,3
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,商務會議,Hy-MT3 7B,GPU,若沒有什麼疑問的話，今天就先到此為止。,通過,,188.04,1
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,商務會議,Hy-MT3 1.8B,GPU,若無不明之處，則今日就到此為止吧。,通過,,74.23,1
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,商務會議,Hy-MT2 1.8B,GPU,若無其他疑問，今天就到此結束吧。,通過,,59.73,1
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,商務會議,Qwen3.5 2B,GPU,若無不明な點がございましたら、本日は到此為止とさせていただきます。,未通過,混雜日文,76.97,1
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,現有模型,M2M100 418M,CPU,"如果沒有你不明白的話,今天我會把你帶到這裡。",未通過,沒有譯出結束會議的意思,272.87,3
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,一般,Hy-MT3 7B,GPU,若沒有其他疑問，今天就先到此為止。,通過,,156.19,3
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,一般,Hy-MT3 1.8B,GPU,若無不明之處，今日就到此為止了。,通過,,68.08,3
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,一般,Hy-MT2 1.8B,GPU,沒有不清楚的地方的話，今天就到此為止吧。,通過,,64.67,3
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,一般,Qwen3.5 2B,GPU,若無不明な點があれば、本日は到此為止とさせていただきます。,未通過,混雜日文，條件不清楚,75.59,3
+J16,主測,日文,ご不明な点がなければ、本日はここまでとさせていただきます。,如果沒有疑問，今天就到這裡。,另測顯卡,M2M100 418M,GPU,"如果沒有你不明白的話,今天我會把它帶到這裡。",未通過,沒有譯出結束會議的意思,118.64,3

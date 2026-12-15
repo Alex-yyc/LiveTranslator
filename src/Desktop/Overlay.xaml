@@ -1,0 +1,37 @@
+<Window x:Class="LiveTranslator.Overlay" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource WindowBase}" Title="聽譯 · 懸浮字幕" Topmost="True" ShowActivated="False"
+        Width="815" Height="245" MinWidth="562" MinHeight="130" AllowsTransparency="True" WindowStyle="None"
+        ResizeMode="CanResizeWithGrip" Background="Transparent" Foreground="White" ShowInTaskbar="False"
+        MouseLeftButtonDown="Drag" SourceInitialized="Created">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" ResizeBorderThickness="7" GlassFrameThickness="0"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="#E5F0F3"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="7,0"/><Setter Property="Height" Value="30"/>
+    </Style>
+  </Window.Resources>
+  <Border Name="Panel" Background="#EB10222E" BorderBrush="#475A727B" BorderThickness="1" CornerRadius="14" Padding="18,9,15,12">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <DockPanel Margin="0,1,0,5">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Name="Controls">
+          <Button x:Name="LanguageToggle" Content="雙語" Click="ChangeDisplay" ToolTip="切換雙語與只看繁中"/>
+          <Button Content="A−" Click="Smaller" ToolTip="縮小字體"/>
+          <Button Content="A+" Click="Larger" ToolTip="放大字體"/>
+          <Slider x:Name="Alpha" Minimum="15" Maximum="100" Width="70" Margin="7,0,7,0" Value="92" VerticalAlignment="Center"
+                  ToolTip="背景不透明度" ValueChanged="ChangeAlpha"/>
+          <Button x:Name="Lock" Content="滑鼠穿透" Click="ToggleLock" ToolTip="使用 Ctrl + Alt + L 解除穿透，也可從主視窗解除"/>
+          <Button Content="歷史紀錄" Click="Return" ToolTip="收起字幕，回到主視窗" Background="#2948C6B7"/>
+        </StackPanel>
+        <TextBlock Name="UnlockHint" Text="Ctrl + Alt + L  解除穿透" Foreground="#8FE6D5" DockPanel.Dock="Right" Visibility="Collapsed" FontSize="13"/>
+        <Ellipse Fill="#64DAC0" Width="7" Height="7" Margin="0,0,8,0"/>
+        <TextBlock x:Name="Activity" Text="聽譯" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="#AFD5D8"/>
+      </DockPanel>
+      <ScrollViewer Grid.Row="1" Name="Rows" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="ContentArea"/>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</Window>

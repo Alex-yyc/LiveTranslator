@@ -1,0 +1,186 @@
+<Window x:Class="LiveTranslator.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Style="{StaticResource WindowBase}" Title="聽譯 · Live Translator" Width="1040" Height="704"
+        MinWidth="875" MinHeight="580" Background="#F2F6F7" WindowStartupLocation="CenterScreen">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="58" GlassFrameThickness="0" ResizeBorderThickness="6" CornerRadius="10" UseAeroCaptionButtons="False"/>
+  </shell:WindowChrome.WindowChrome>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="62"/><RowDefinition/><RowDefinition Height="42"/>
+    </Grid.RowDefinitions>
+    <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,0,10,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Border Background="#E7F6F1" CornerRadius="14" Padding="11,5" Margin="0,0,18,0" ToolTip="辨識與翻譯全程在本機執行">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M 7,0 L 13,2 13,7 Q 13,11 7,15 Q 1,11 1,7 L 1,2 Z M 4,7 L 6,9 10,5" Stroke="{StaticResource Teal}" StrokeThickness="1.45" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+              <TextBlock Text="本機離線" Margin="6,0,0,0" Foreground="#006B60" FontSize="12" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Border>
+          <Button Style="{StaticResource IconButton}" Width="40" Content="&#xE921;" FontSize="12" Click="Minimize" ToolTip="最小化"/>
+          <Button Name="SizeButton" Style="{StaticResource IconButton}" Width="40" Content="&#xE922;" FontSize="12" Click="ResizeMain" ToolTip="最大化或還原"/>
+          <Button Style="{StaticResource IconButton}" Width="40" Content="&#xE8BB;" FontSize="12" Click="CloseApp" ToolTip="關閉聽譯"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <Border Width="34" Height="34" Background="{StaticResource Teal}" CornerRadius="10" VerticalAlignment="Center">
+            <Path Data="M 1,10 L 1,14 M 6,6 L 6,18 M 11,2 L 11,22 M 16,8 L 16,16 M 21,10 L 21,14"
+                  Stroke="White" StrokeThickness="2.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Text="聽譯" FontSize="20" FontWeight="Bold" Margin="11,0,11,0"/>
+          <TextBlock Text="Live Translator" FontSize="14" FontWeight="SemiBold" Foreground="#728592" Margin="0,2,0,0"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="20,20,20,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="316"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Background="White" CornerRadius="15" Padding="19,16" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel>
+            <DockPanel>
+              <Button Name="RefreshButton" Style="{StaticResource IconButton}" Content="&#xE72C;" Click="Refresh" DockPanel.Dock="Right" ToolTip="重新整理來源" Foreground="{StaticResource Muted}"/>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="音訊來源" FontWeight="Bold" FontSize="17"/>
+                <TextBlock Name="CountLabel" FontSize="12" Foreground="{StaticResource Teal}" Margin="9,2,0,0"/>
+              </StackPanel>
+            </DockPanel>
+            <TextBlock Name="SourceHint" Text="可複選，僅擷取勾選程式的播放音訊" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,1,0,14"/>
+          </StackPanel>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+            <StackPanel Name="AppList" Margin="0,0,4,0"/>
+          </ScrollViewer>
+          <StackPanel Grid.Row="2">
+            <Border Background="{StaticResource Line}" Height="1" Margin="0,10,0,12"/>
+            <DockPanel>
+              <TextBlock Text="→  繁體中文" Foreground="{StaticResource Muted}" FontSize="13" DockPanel.Dock="Right"/>
+              <TextBlock Text="來源語言" FontSize="15" FontWeight="SemiBold"/>
+            </DockPanel>
+            <Border Background="#EFF3F5" CornerRadius="9" Padding="3" Margin="0,8,0,12">
+              <UniformGrid Columns="3">
+                <RadioButton Name="English" GroupName="Language" Content="英文" Style="{StaticResource Segment}" Checked="ChangeLanguage"/>
+                <RadioButton Name="Japanese" GroupName="Language" Content="日文" Style="{StaticResource Segment}" Checked="ChangeLanguage"/>
+                <RadioButton Name="Auto" GroupName="Language" Content="自動" Style="{StaticResource Segment}" Checked="ChangeLanguage" ToolTip="只在英文和日文之間自動偵測"/>
+              </UniformGrid>
+            </Border>
+            <DockPanel>
+              <TextBlock Name="ModelHint" Text="Hy-MT3 1.8B · GPU" FontSize="12" Foreground="{StaticResource Muted}" DockPanel.Dock="Right"/>
+              <TextBlock Text="翻譯模式" FontSize="15" FontWeight="SemiBold"/>
+            </DockPanel>
+            <Border Background="#EFF3F5" CornerRadius="9" Padding="3" Margin="0,8,0,14">
+              <UniformGrid Name="ProfileOptions" Columns="3">
+                <RadioButton Name="StandardMode" GroupName="Quality" Content="標準" Style="{StaticResource Segment}"
+                             Checked="ChangeQuality" ToolTip="Hy-MT3 1.8B，適合即時字幕及同時錄影"/>
+                <RadioButton Name="HighMode" GroupName="Quality" Content="高品質" Style="{StaticResource Segment}"
+                             Checked="ChangeQuality" ToolTip="Hy-MT3 7B，全 GPU 加速。顯存不足時可試省顯存模式"/>
+                <RadioButton Name="HybridMode" GroupName="Quality" Content="省顯存" Style="{StaticResource Segment}"
+                             Checked="ChangeQuality" ToolTip="高品質 7B，GPU 與 CPU 分工。節省顯存，但速度較慢"/>
+              </UniformGrid>
+            </Border>
+            <DockPanel>
+              <Button Name="StopButton" DockPanel.Dock="Right" Margin="9,0,0,0" Background="#FFF1ED" Foreground="#AF3929"
+                      Width="79" Height="44" Click="Stop" Visibility="Collapsed" ToolTip="結束翻譯並清除字幕">結束</Button>
+              <Button Name="Go" Background="{StaticResource Teal}" Foreground="White" Height="44" IsEnabled="False" Click="StartPause">
+                <StackPanel Orientation="Horizontal">
+                  <Path Name="GoSymbol" Data="M 0,0 L 11,7 0,14 Z" Fill="White" VerticalAlignment="Center" Stroke="White" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+                  <TextBlock Name="GoText" Text="開始翻譯" Margin="10,0,0,0" FontWeight="SemiBold" FontSize="15"/>
+                </StackPanel>
+              </Button>
+            </DockPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Background="White" CornerRadius="15" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="22,0,17,0">
+            <DockPanel>
+              <Button Name="FloatButton" DockPanel.Dock="Right" BorderBrush="#B6DCD5" Foreground="#006E62" Background="#F3FBF9"
+                      Click="ToggleOverlay" Height="36" Margin="12,0,0,0" ToolTip="開啟或收起懸浮字幕">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#xE8A7;" FontFamily="Segoe Fluent Icons" Margin="0,0,7,0"/>
+                  <TextBlock Name="FloatLabel" Text="懸浮字幕" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Button>
+              <Border DockPanel.Dock="Right" Background="#EFF3F5" Height="36" CornerRadius="9" Padding="3">
+                <StackPanel Orientation="Horizontal">
+                  <RadioButton Name="Bilingual" Content="雙語" IsChecked="True" Height="30" FontSize="13" Style="{StaticResource Segment}"/>
+                  <RadioButton Name="ChineseOnly" Content="繁中" Height="30" FontSize="13" Style="{StaticResource Segment}"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Text="字幕紀錄" FontSize="17" FontWeight="Bold"/>
+            </DockPanel>
+          </Border>
+          <Grid Grid.Row="1" Name="Empty">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="8,0,8,26">
+              <Viewbox Width="191" Height="156">
+                <Canvas Width="200" Height="160">
+                  <Ellipse Width="156" Height="156" Canvas.Left="22" Canvas.Top="2" Fill="#F0F8F6"/>
+                  <Ellipse Width="116" Height="116" Canvas.Left="42" Canvas.Top="22" Fill="#E3F3EF"/>
+                  <Path Data="M 14,54 L 14,65 M 8.5,59.5 L 19.5,59.5 M 171,34 L 171,45 M 165.5,39.5 L 176.5,39.5" Stroke="#86C4BA" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                  <Ellipse Fill="#94CCC4" Width="5" Height="5" Canvas.Left="35" Canvas.Top="121"/>
+                  <Ellipse Fill="#94CCC4" Width="6" Height="6" Canvas.Left="180" Canvas.Top="108"/>
+                  <Border Width="116" Height="67" Canvas.Left="31" Canvas.Top="35" CornerRadius="16" Background="White" BorderBrush="#BADBD5" BorderThickness="1.6">
+                    <Path Data="M 2,15 L 2,20 M 9,10 L 9,25 M 16,5 L 16,30 M 23,11 L 23,24 M 30,14 L 30,21 M 37,6 L 37,29 M 44,0 L 44,35 M 51,8 L 51,27 M 58,13 L 58,22 M 65,10 L 65,25 M 72,15 L 72,20" Stroke="#3BAD9C" StrokeThickness="3.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <Path Data="M 88,79 H 156 Q 170,79 170,93 V 111 Q 170,125 156,125 H 151 L 151,136 Q 151,139 148,137 L 131,125 H 88 Q 74,125 74,111 V 93 Q 74,79 88,79 Z" Fill="#008778"/>
+                  <Path Data="M 91,96 H 153 M 91,108 H 133" Stroke="White" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                </Canvas>
+              </Viewbox>
+              <TextBlock Name="EmptyHeading" Text="準備好聽譯了" HorizontalAlignment="Center" FontSize="21" FontWeight="SemiBold" Margin="0,13,0,10"/>
+              <TextBlock Name="EmptyHelp" Text="在左側勾選音訊來源，再按「開始翻譯」。" TextWrapping="Wrap" MaxWidth="365" TextAlignment="Center" Foreground="{StaticResource Muted}"/>
+            </StackPanel>
+          </Grid>
+          <ScrollViewer Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" ScrollChanged="ScrollChanged"
+                        PanningMode="VerticalOnly" HorizontalScrollBarVisibility="Disabled" Padding="24,0,20,0">
+            <ItemsControl Name="Captions">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Padding="0,15,0,17" BorderBrush="#E8EEF0" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Stamp}" FontSize="12" Foreground="{StaticResource Muted}" FontFamily="Consolas"/>
+                        <TextBlock Text="{Binding Name}" Margin="12,0,0,0" Foreground="{StaticResource Teal}" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Name="Draft" Text="辨識中…" Margin="10,0,0,0" FontSize="12" Foreground="{StaticResource Muted}"/>
+                      </StackPanel>
+                      <TextBlock x:Name="Foreign" Text="{Binding Original}" Foreground="#5A6D7B" TextWrapping="Wrap" FontSize="15" Margin="0,8,0,0"/>
+                      <TextBlock x:Name="Translated" Text="{Binding Chinese}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                  </Border>
+                  <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Final}" Value="True"><Setter TargetName="Draft" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Final}" Value="False"><Setter TargetName="Translated" Property="Opacity" Value=".67"/></DataTrigger>
+                    <DataTrigger Binding="{Binding WindowBilingual, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                      <Setter TargetName="Foreign" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                  </DataTemplate.Triggers>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <Button Name="Latest" Grid.Row="1" Click="BackToLatest" Background="{StaticResource Teal}" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                  Margin="0,0,0,12" Foreground="White" Visibility="Collapsed" Content="↓  回到最新"/>
+          <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="21,13">
+            <DockPanel>
+              <TextBlock Name="HistoryCount" Text="0 / 100" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Muted}"/>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE72E;" FontFamily="Segoe Fluent Icons" Foreground="{StaticResource Muted}" FontSize="13"/>
+                <TextBlock Text="字幕僅暫存在記憶體，結束翻譯即清除" Margin="7,0,0,0" FontSize="12" Foreground="{StaticResource Muted}"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="25,0,24,0">
+      <CheckBox Name="CpuOnly" Content="僅用 CPU" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource Muted}" DockPanel.Dock="Right"
+                Checked="ChangeProcessor" Unchecked="ChangeProcessor" ToolTip="停用 GPU 加速並使用標準 1.8B。只可在開始翻譯前變更"/>
+      <TextBlock Name="Vram" Text="顯存 —" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Muted}" Margin="10,0,18,0"
+                 ToolTip="第一張 NVIDIA 顯示卡的整體顯存用量，包含其他程式。無法讀取時顯示 —"/>
+      <TextBlock Name="Metrics" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Muted}" Margin="10,0,6,0"
+                 ToolTip="翻譯時間只計最後定稿的文字翻譯。末句延遲從最後一個語音畫格算到字幕定稿，包含斷句與辨識。"/>
+      <Ellipse Name="StatusDot" Width="8" Height="8" Fill="#869BA6" Margin="0,0,8,0"/>
+      <TextBlock Name="Status" Foreground="#526975" Text="待命中" FontSize="13" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+  </Grid>
+</Window>

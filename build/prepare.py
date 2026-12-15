@@ -10,7 +10,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / ".tools"
-OUT = ROOT / "dist" / "LiveTranslator-1.2.0"
+OUT = ROOT / "dist" / "LiveTranslator-1.3.0"
 RUNTIME = OUT / "Runtime"
 CACHE = TOOLS / "packages"
 SDK = "10.0.405"
@@ -88,8 +88,8 @@ def backend():
                     z.extract(f,OUT/"Backend")
 
 def reuse():
-    """Reuse a complete 1.1.0 runtime without copying any model or preference files."""
-    previous=OUT.parent/"LiveTranslator-1.1.0"
+    """Reuse a complete 1.2.0 runtime without copying any model or preference files."""
+    previous=OUT.parent/"LiveTranslator-1.2.0"
     for folder in ["Runtime","Backend"]:
         skip = ["__pycache__", "*.pyc"]
         if folder=="Backend":

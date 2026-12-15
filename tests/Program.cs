@@ -4,7 +4,7 @@ using System.Threading.Channels;
 using LiveTranslator;
 using LiveTranslator.Audio;
 
-var home = Path.GetFullPath("dist/LiveTranslator-1.2.0");
+var home = Path.GetFullPath("dist/LiveTranslator-1.3.0");
 if (args is ["--import-check",var from,var to])
 {
     await ModelChecks.Import(from,to);

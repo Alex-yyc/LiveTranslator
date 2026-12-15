@@ -1,15 +1,26 @@
-# 聽譯 · Live Translator 1.2.0
+# 聽譯 · Live Translator 1.3.0
 
 Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，將英文或日文翻成台灣繁體中文。預設手動英文，也能切換手動日文或英日自動偵測。可攜版包含執行環境，第一次使用可下載所需模型，也可直接匯入舊版檔案。安裝模型後可離線翻譯，無須 API 金鑰或外部服務。
 
 ## 使用
 
-- 將 `LiveTranslator-1.2.0-Win11-x64.zip` 完整解壓縮到可寫入的新目錄，例如 `D:\Apps`，執行 `LiveTranslator.exe`。保留舊版即可隨時切回。ZIP 約 1.9 GB，內含 GPU 與 CPU 所需的執行環境。
-- 預設使用 `LiveTranslator.exe` 旁的 `Models`。若已有 v1.1.0，按「模型管理 → 匯入模型 → 選擇資料夾」，選取舊版的 `Models`，確認勾選後按「匯入」。也可以自行複製整個 `Models` 到新版再啟動。
+- 將 `LiveTranslator-1.3.0-Win11-x64.zip` 完整解壓縮到可寫入的新目錄，例如 `D:\Apps`，執行 `LiveTranslator.exe`。保留舊版即可隨時切回。ZIP 約 1.9 GB，內含 GPU 與 CPU 所需的執行環境。
+- 預設使用 `LiveTranslator.exe` 旁的 `Models`。若已有 v1.2.0，按「模型管理 → 匯入模型 → 選擇資料夾」，選取舊版的 `Models`，確認勾選後按「匯入」。也可以自行複製整個 `Models` 到新版再啟動。
 - 首次使用英文與標準模式，按「下載所需模型」即可安裝約 1.83 GB。下載前請預留空間。四個模型合計約 7.47 GB。
 - 開啟 Zoom 等會議程式，在「音訊來源」旁按重新整理。勾選程式，選定來源語言，按「開始翻譯」。看到「翻譯中」後確認來源旁的音量表有反應。
 - 懸浮字幕和主視窗共用最近 100 句。按「歷史紀錄」回主視窗。若啟用滑鼠穿透，按 **Ctrl + Alt + L** 或主視窗「解除穿透」復原。
 - 暫停會停止收音並保留已確認的字幕，可變更來源再繼續。結束或關閉主視窗會清除字幕並停止引擎。要保留會議內容時請另外啟動 OBS。
+
+## 設定與更新
+
+**由 v1.2.0 升級請使用 [完整 Win11-x64.zip](https://github.com/Alex-yyc/LiveTranslator/releases/download/v1.3.0/LiveTranslator-1.3.0-Win11-x64.zip)**，解壓到新的資料夾後匯入現有模型。v1.3.0 是首次支援簽章更新的版本。私人發布頁只開放給有儲存庫存取權限的帳戶。
+
+- 「設定 → 匯入更新包」可以直接選擇已從私人 Release 下載的 LiveTranslator-Update-版本.zip，無須解壓縮或連線。各更新包適用於上一個有簽章的版本。若跳版缺少某些元件，可依序匯入或使用最新完整包。1.3.0 的基準更新包用於同版驗證，無法直接套用到 1.2.0。
+- 「設定 → 檢查更新」會使用電腦中已登入並有存取權的 [GitHub CLI](https://cli.github.com/manual/gh_release_download)。確認版本與大小後只下載異動的元件。程式不保存 GitHub 憑證，不自動檢查更新，也不會在翻譯或進行模型作業時安裝。
+- 主程式、Engine、Python Runtime、GPU Backend、.NET 10 執行環境及更新程式各自有版本。程式比對已簽署的版本清單及 SHA-256，將更新和備份放在程式旁的 Backup。若替換檔案或重新啟動失敗，Updater.exe 會嘗試還原並啟動舊版。請保留足夠空間，更新時不要關機。新版穩定後，可在程式完全關閉時清理之前的備份。
+- 關閉程式時會保存翻譯模式、語言、CPU、雙語、視窗位置及懸浮字幕設定。偏好寫入 Settings/preferences.json，唯讀時改存目前帳戶的本機應用程式資料夾。可在設定分頁關閉記憶功能。來源、會議音訊及字幕不會寫入設定。
+
+![設定介面](docs/settings-1.3.png)
 
 ## 模型管理
 
@@ -26,7 +37,7 @@ Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，�
 - 匯入可選單一 GGUF 或資料夾。只複製上述相符的模型，Whisper 需同時具備 `model.bin`、`config.json`、`tokenizer.json`、`vocabulary.txt`。已安裝的模型會略過。檔案異常時先備份原檔，再用「管理」驗證或移除。
 - 若預設資料夾唯讀，可變更位置。程式會複製現有模型，保留原始檔案。自訂位置記在目前帳戶的 `%LOCALAPPDATA%\LiveTranslator`，依程式所在路徑區分。選「還原預設」可恢復可攜配置。翻譯或暫停期間請先按「結束」再移除模型或更換位置。
 
-![模型管理](docs/models-1.2.png)
+![模型管理](docs/models-1.3.png)
 
 ## 翻譯模式
 
@@ -38,13 +49,13 @@ Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，�
 
 切換時短暫停止收音並清除暫定字幕，保留已定稿的內容。7B 載入失敗或執行中斷時，若 1.8B 已安裝並驗證通過，會自動切回標準模式。單純速度慢時可手動切換。底部顯示整張 NVIDIA 顯示卡的顯存用量、定稿的翻譯耗時，以及含斷句、辨識和翻譯的末句延遲。
 
-[使用與排錯](docs/使用說明.txt) · [第一版需求規格](Windows即時翻譯工具-第一版需求規格.md) · [第三方元件](docs/NOTICES.md) · [新版驗證](docs/驗證紀錄-1.2.md) · [模型比較](docs/會議翻譯模型實測.md)
+[使用與排錯](docs/使用說明.txt) · [第一版需求規格](Windows即時翻譯工具-第一版需求規格.md) · [第三方元件](docs/NOTICES.md) · [新版驗證](docs/驗證紀錄-1.3.md) · [模型比較](docs/會議翻譯模型實測.md)
 
 ### 介面預覽
 
 以下畫面由 WPF 測試使用範例資料產生，未擷取使用者的桌面。
 
-![聽譯主視窗](docs/history-1.2.png)
+![聽譯主視窗](docs/history-1.3.png)
 
 ![懸浮字幕](docs/overlay.png)
 
@@ -64,14 +75,20 @@ Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，�
 ./build/build.ps1 -Python python
 ```
 
-首次建置會從 Microsoft、Python、PyPI、NuGet 及 GitHub 取得工具及相依套件。建置過程不下載翻譯或辨識模型。專案內的 `.tools` 存放 SDK、套件快取及測試資料。模型版本及檔案雜湊見 `src/Desktop/Models/ModelCatalog.cs`，Python 套件版本見 `build/python.lock`。完成後輸出到 `dist/LiveTranslator-1.2.0`。
+首次建置會從 Microsoft、Python、PyPI、NuGet 及 GitHub 取得工具及相依套件。建置過程不下載翻譯或辨識模型。專案內的 `.tools` 存放 SDK、套件快取及測試資料。模型版本及檔案雜湊見 `src/Desktop/Models/ModelCatalog.cs`，Python 套件版本見 `build/python.lock`。完成後輸出到 `dist/LiveTranslator-1.3.0`。
 
-已有完整建置環境及已還原的相依套件時，修改程式後可以離線重新發佈。若保有 v1.1.0 的本機建置目錄，可先執行一次 `python build/prepare.py reuse` 沿用原有的 Runtime 及 Backend。封裝時會排除 Models 及個人設定。
+已有完整建置環境及已還原的相依套件時，修改程式後可以離線重新發佈。若保有 v1.2.0 的本機建置目錄，可先執行一次 `python build/prepare.py reuse` 沿用原有的 Runtime 及 Backend。封裝時會排除 Models 及個人設定。
 
 ```powershell
 ./build/build.ps1 -Prepared -NoZip
 python build/package.py
 ```
+
+## 後續發版
+
+- 本機開發建置可指定 -NoZip。正式簽署使用建立 v1.3.0 時的 Windows 帳戶和電腦，私鑰由 Windows CNG 以不可匯出方式保存。公開金鑰在 src/Update/ReleaseKey.cs。若金鑰遺失，需要另行產生金鑰及發布新的完整安裝包，已有安裝無法自動信任新金鑰。
+- 發版前同步更新專案版本、發佈路徑、版本標示和 build/release-notes.txt。傳入 -Previous 指向前一版的 version.json，旁邊需有 version.sig。也可以直接執行 python build/package.py --previous dist/LiveTranslator-1.3.0/version.json 以保留未變更元件的版本。更新程式本身沒有變動時維持其專案版本。
+- 發布私人 Release 時上傳完整 ZIP、離線更新 ZIP 及 dist/updates/v版本 內的 manifest.json、manifest.sig 和版號與本次發行相同的元件 ZIP。保留舊版元件以支援線上跨版更新。最後檢查 GitHub 上每個檔案的大小和雜湊，確認標籤指向指定提交。
 
 ## 執行驗證
 
@@ -84,6 +101,7 @@ $env:NUGET_PACKAGES = "$PWD\.tools\nuget"
 $env:PATH = "$env:DOTNET_ROOT;$env:PATH"
 python -m pip install --only-binary=:all: --target .tools/jatest pyopenjtalk-plus==0.4.1.post10
 ./tests/voices.ps1 -Python python
+dotnet run --project tests/Update/UpdateChecks.csproj
 dotnet build tests/Checks.csproj
 dotnet build tests/UI/VisualCheck.csproj
 $check = 'tests/bin/Debug/net10.0-windows/Checks.dll'
@@ -93,10 +111,13 @@ dotnet $check --history
 dotnet $check
 dotnet $check --cpu
 dotnet $check --profiles
-./dist/LiveTranslator-1.2.0/Runtime/python.exe -B tests/streaming_checks.py
-./dist/LiveTranslator-1.2.0/Runtime/python.exe -B -X utf8 tests/translation_checks.py --models
+./dist/LiveTranslator-1.3.0/Runtime/python.exe -B tests/streaming_checks.py
+./dist/LiveTranslator-1.3.0/Runtime/python.exe -B -X utf8 tests/translation_checks.py --models
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --models
+dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --settings
+# 選用。需要能存取私人儲存庫的 GitHub CLI 登入
+dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --online
 ```
 
 以下測試會由本機測試程序播放極低音量的聲音，需有可用的 Windows 播放裝置，且允許查詢音訊工作階段。
@@ -107,4 +128,4 @@ dotnet $check --loop
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --session
 ```
 
-另可在第二個終端機同時執行 `./dist/LiveTranslator-1.2.0/Runtime/python.exe -B tests/encoder.py 38`，以合成畫面測試 H.264 NVENC，同時執行雙來源測試。這項測試不開啟或修改 OBS。
+另可在第二個終端機同時執行 `./dist/LiveTranslator-1.3.0/Runtime/python.exe -B tests/encoder.py 38`，以合成畫面測試 H.264 NVENC，同時執行雙來源測試。這項測試不開啟或修改 OBS。

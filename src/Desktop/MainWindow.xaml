@@ -29,7 +29,7 @@
                   Stroke="White" StrokeThickness="2.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <TextBlock Text="聽譯" FontSize="20" FontWeight="Bold" Margin="11,0,11,0"/>
-          <TextBlock Text="v1.2.0" FontSize="12" Foreground="#607382" Margin="0,2,0,0"/>
+          <TextBlock Text="v1.3.0" FontSize="12" Foreground="#607382" Margin="0,2,0,0"/>
         </StackPanel>
       </DockPanel>
     </Border>
@@ -42,9 +42,13 @@
         <RadioButton GroupName="Page" Name="ModelsTab" Style="{StaticResource Segment}" Checked="Navigate" Width="116" Height="34">
           <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7B8;" FontFamily="Segoe Fluent Icons" Margin="0,0,7,0"/><TextBlock Text="模型管理"/></StackPanel>
         </RadioButton>
+        <RadioButton GroupName="Page" Name="SettingsTab" Style="{StaticResource Segment}" Checked="Navigate" Width="82" Height="34">
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons" Margin="0,0,7,0"/><TextBlock Text="設定"/></StackPanel>
+        </RadioButton>
       </StackPanel>
     </Border>
     <local:ModelManager x:Name="Manager" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed"/>
+    <local:SettingsPage x:Name="Settings" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed"/>
     <Grid Name="LivePage" Grid.Row="1" Margin="20,20,20,0">
       <Grid.ColumnDefinitions><ColumnDefinition Width="316"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
       <Border Background="White" CornerRadius="15" Padding="19,16" BorderBrush="{StaticResource Line}" BorderThickness="1">

@@ -27,8 +27,8 @@ internal sealed class EngineClient : IDisposable
 
     public static string? CheckInstallation(string home, int mode, string? modelRoot=null, int quality=0)
     {
-        foreach (string file in new[] { "Runtime/python.exe", "Engine/worker.py","Engine/translation.py",
-            "Engine/inference.py", "Engine/streaming.py", "Backend/llama-server.exe",
+        foreach (string file in new[] { "Runtime/python.exe", "Engine/worker.pyc","Engine/translation.pyc",
+            "Engine/inference.pyc", "Engine/streaming.pyc", "Backend/llama-server.exe",
             "Backend/llama-server-impl.dll", "Backend/llama.dll","Backend/ggml.dll" })
             if (!File.Exists(Path.Combine(home, file))) return file;
         foreach (var model in ModelCatalog.Required(mode,quality))
@@ -45,7 +45,7 @@ internal sealed class EngineClient : IDisposable
             RedirectStandardError = true, RedirectStandardOutput = true, RedirectStandardInput = true,
             StandardInputEncoding = new UTF8Encoding(false)
         };
-        foreach (string arg in new[] { "-B", "-X", "utf8", Path.Combine(home, "Engine", "worker.py") })
+        foreach (string arg in new[] { "-B", "-X", "utf8", Path.Combine(home, "Engine", "worker.pyc") })
             info.ArgumentList.Add(arg);
         if (cpu) info.ArgumentList.Add("--cpu");
         if (modelRoot!=null)

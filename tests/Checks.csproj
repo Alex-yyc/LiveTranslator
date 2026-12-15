@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="UI/**/*.cs" />
+    <Compile Remove="Update/**/*.cs" />
     <Compile Include="../src/Desktop/Audio/*.cs" />
     <Compile Include="../src/Desktop/EngineClient.cs" />
     <Compile Include="../src/Desktop/Models/*.cs" />

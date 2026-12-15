@@ -107,9 +107,15 @@ public static class VisualCheck
     {
         App app = new();
         app.InitializeComponent();
+        if(args.Contains("--online"))
+        {
+            var live=Task.Run(()=>new UpdateClient().Check(Path.GetFullPath("dist/LiveTranslator-1.3.0"),default)).GetAwaiter().GetResult();
+            Console.WriteLine($"PASS private signed release {live.Next.Version} / {live.Changes.Length} changes");
+            return;
+        }
         if(args.Contains("--session"))
         {
-            MainWindow shell=new MainWindow(Path.GetFullPath("dist/LiveTranslator-1.2.0"));
+            MainWindow shell=new MainWindow(Path.GetFullPath(Environment.GetEnvironmentVariable("LT_TEST_HOME") ?? "dist/LiveTranslator-1.3.0"));
             shell.Loaded += async (_,_)=>{
                 try
                 {
@@ -125,6 +131,14 @@ public static class VisualCheck
             };
             app.MainWindow=shell;
             Environment.ExitCode=app.Run();
+            return;
+        }
+        if(args.Contains("--settings"))
+        {
+            // Give the test executable the same signed metadata the shipped WPF app sees at startup.
+            foreach(string name in new[]{"version.json","version.sig"})
+                File.Copy(Path.Combine("dist/LiveTranslator-1.3.0",name),Path.Combine(AppContext.BaseDirectory,name),true);
+            new MainWindow().SettingsCheck();
             return;
         }
         MainWindow window=new();

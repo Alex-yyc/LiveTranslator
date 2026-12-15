@@ -52,9 +52,19 @@ public partial class MainWindow : Window
         SetBinding(WindowBilingualProperty,new Binding("IsChecked"){ Source=Bilingual });
         English.IsChecked=true;
         StandardMode.IsChecked=true;
+        LoadPreferences();
+        Settings.Changed+=()=>{
+            if(closing)return;
+            LiveTab.IsEnabled=ModelsTab.IsEnabled=!Settings.Installing;
+            UpdateUi();
+        };
+        Settings.OverlayChoice+=()=>autoFloat=Settings.OpenOverlay;
+        Settings.Save=SavePreferences;
+        Settings.Restart+=Close;
         Manager.Changed+=()=>{if(!closing)UpdateUi();};
         Captions.ItemsSource=history.Lines;
         Loaded+=async (_,_)=>{
+            ReportUpdate();
             var initialize=Manager.InitializeAsync(home);
             if(ModelCatalog.Required(Mode,Quality).Any(m=>!m.Complete(Manager.Root))) ModelsTab.IsChecked=true;
             _=Task.Run(()=>GpuMemory.Monitor(text=>Dispatcher.InvokeAsync(()=>{
@@ -67,30 +77,47 @@ public partial class MainWindow : Window
         meter.Tick+=Tick;
         StateChanged+=(_,_) => SizeButton.Content=WindowState==WindowState.Maximized ? "\uE923" : "\uE922";
         Closing+=async (_,e)=>{
-            if(closing) {e.Cancel=Manager.Working;return;}
+            if(closing) {e.Cancel=Manager.Working || Settings.Working;return;}
             closing=true;
+            Settings.Cancel();
+            SavePreferences();
             meter.Stop();
             monitoring.Cancel();
             Manager.Shutdown();
             End();
             overlay?.Shutdown();
-            if(Manager.Working)
+            if(Manager.Working || Settings.Working)
             {
                 // Let canceled transfers flush resumable files and remove temporary imports.
                 e.Cancel=true;
                 IsEnabled=false;
-                do {await Task.Delay(50);} while(Manager.Working);
+                do {await Task.Delay(50);} while(Manager.Working || Settings.Working);
                 Close();
             }
         };
+    }
+
+    private void ReportUpdate()
+    {
+        var args=Environment.GetCommandLineArgs();
+        if(args is [_, "--updated",var job] && Guid.TryParseExact(job,"N",out _))
+        {
+            var release=Updates.Release.Open(home);
+            if (release.Version!=SettingsPage.Current ||
+                release.Parts.Any(p=>p.Files.Any(f=>!File.Exists(Path.Combine(home,f)))))return;
+            string flag=Updates.Install.Inside(home,"Backup/"+job+"/started");
+            using var written=File.Open(flag,FileMode.CreateNew,FileAccess.Write);
+        }
     }
 
     private void Navigate(object sender,RoutedEventArgs e)
     {
         if (LivePage==null) return;
         bool models=sender==ModelsTab;
-        LivePage.Visibility=LiveFooter.Visibility=models?Visibility.Collapsed:Visibility.Visible;
+        bool preferences=sender==SettingsTab;
+        LivePage.Visibility=LiveFooter.Visibility=models || preferences?Visibility.Collapsed:Visibility.Visible;
         Manager.Visibility=models?Visibility.Visible:Visibility.Collapsed;
+        Settings.Visibility=preferences?Visibility.Visible:Visibility.Collapsed;
         if(models) Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
         else UpdateUi();
     }
@@ -132,6 +159,7 @@ public partial class MainWindow : Window
 
     private void StartPause(object sender,RoutedEventArgs e)
     {
+        if(Settings.Installing)return;
         if (state==Phase.Listening)
         {
             Pause();
@@ -420,6 +448,7 @@ public partial class MainWindow : Window
         bool busy=state is Phase.Warming or Phase.Listening;
         Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
         bool need=!busy && !Manager.Ready;
+        Settings.Availability(state==Phase.Idle && !Manager.Working && !Manager.Scanning);
         Go.IsEnabled=state!=Phase.Warming && !refreshing && (need || selected.Count>0);
         RefreshButton.IsEnabled=!busy && !refreshing;
         CpuOnly.IsEnabled=state==Phase.Idle;
@@ -514,6 +543,7 @@ public partial class MainWindow : Window
         if(overlay==null)
         {
             overlay=new Overlay();
+            overlay.LoadPreferences(defaults);
             overlay.Back+=HideOverlay;
             overlay.LockChanged+=SetFloatLabel;
         }
@@ -527,7 +557,7 @@ public partial class MainWindow : Window
         overlay?.SetLocked(false);
         overlay?.Hide();
         if (WindowState==WindowState.Minimized) WindowState=WindowState.Normal;
-        LiveTab.IsChecked=true;
+        if(!Settings.Installing)LiveTab.IsChecked=true;
         Activate();
         SetFloatLabel();
     }

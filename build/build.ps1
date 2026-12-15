@@ -23,7 +23,7 @@ try {
         & $dotnet restore src/Updater/Updater.csproj
         if($LASTEXITCODE) {throw 'Updater restore failed'}
     }
-    $out = Join-Path $root 'dist/LiveTranslator-1.3.0'
+    $out = Join-Path $root 'dist/LiveTranslator-1.3.1'
     & $dotnet publish src/Updater/Updater.csproj -c Release --no-restore -o "$root/.tools/updater"
     if($LASTEXITCODE) {throw 'Updater publish failed'}
     foreach($name in 'Updater.exe','Updater.dll','Updater.deps.json','Updater.runtimeconfig.json'){

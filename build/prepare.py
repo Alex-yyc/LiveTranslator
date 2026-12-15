@@ -3,6 +3,7 @@ import hashlib
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import zipfile
 import shutil
 import urllib.request
@@ -10,7 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / ".tools"
-OUT = ROOT / "dist" / "LiveTranslator-1.3.0"
+OUT = ROOT / "dist" / "LiveTranslator-1.3.1"
 RUNTIME = OUT / "Runtime"
 CACHE = TOOLS / "packages"
 SDK = "10.0.405"
@@ -57,8 +58,23 @@ def runtime():
     (RUNTIME / "python312._pth").write_text("python312.zip\n.\nLib/site-packages\n../Engine\n", encoding="ascii")
     pip("-r", str(ROOT / "build/requirements.txt"), "-c", str(ROOT / "build/python.lock"))
 
+def copy_runtime(source, destination, packages):
+    # pip launchers embed the build interpreter path. Nested NVIDIA bin directories are required.
+    def skip(folder, names):
+        ignored = shutil.ignore_patterns("__pycache__", "*.pyc")(folder, names)
+        if Path(folder) == packages:
+            ignored.update(n for n in names if n.casefold() == "bin")
+        return ignored
+    shutil.copytree(source, destination, dirs_exist_ok=True, ignore=skip)
+
+
 def pip(*args):
-    subprocess.run([sys.executable,"-m","pip","--disable-pip-version-check","install","--no-compile","--only-binary=:all:","--cache-dir", str(TOOLS/"pip"),"--target", str(RUNTIME/"Lib/site-packages"), *args],check=True)
+    with tempfile.TemporaryDirectory(dir=TOOLS) as staging:
+        subprocess.run([sys.executable, "-m", "pip", "--disable-pip-version-check", "install",
+                        "--no-compile", "--only-binary=:all:", "--cache-dir", str(TOOLS/"pip"),
+                        "--target", staging, *args], check=True)
+        copy_runtime(Path(staging), RUNTIME/"Lib/site-packages", Path(staging))
+
 
 def cuda():
     pip("--no-deps","nvidia-cublas-cu12==12.9.2.10","nvidia-cudnn-cu12==9.10.2.21")
@@ -88,14 +104,13 @@ def backend():
                     z.extract(f,OUT/"Backend")
 
 def reuse():
-    """Reuse a complete 1.2.0 runtime without copying any model or preference files."""
-    previous=OUT.parent/"LiveTranslator-1.2.0"
-    for folder in ["Runtime","Backend"]:
-        skip = ["__pycache__", "*.pyc"]
-        if folder=="Backend":
-            skip.extend(["cublas64_12.dll","cublasLt64_12.dll"])
-        shutil.copytree(previous/folder, OUT/folder, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns(*skip))
+    """Copy only the runtime and backend from an existing build."""
+    previous = OUT.parent/"LiveTranslator-1.3.0"
+    if not (previous/"Runtime/python.exe").is_file():
+        previous = OUT.parent/"LiveTranslator-1.2.0"
+    copy_runtime(previous/"Runtime", RUNTIME, previous/"Runtime/Lib/site-packages")
+    shutil.copytree(previous/"Backend", OUT/"Backend", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "cublas64_12.dll", "cublasLt64_12.dll"))
     (OUT/"Models").mkdir(exist_ok=True)
 
 if __name__=="__main__":

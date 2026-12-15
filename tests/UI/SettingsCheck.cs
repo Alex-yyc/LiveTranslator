@@ -8,10 +8,10 @@ public partial class MainWindow
 {
     internal void SettingsCheck()
     {
-        var dir=Path.GetFullPath("dist/LiveTranslator-1.3.0");
+        var dir=Path.GetFullPath("dist/LiveTranslator-1.3.1");
         var part=Release.Open(dir);
         if(part.Parts.Length!=6 || part.Version!=SettingsPage.Current)throw new Exception("Version mismatch");
-        string zip=Path.GetFullPath("dist/LiveTranslator-Update-1.3.0.zip");
+        string zip=Path.GetFullPath("dist/LiveTranslator-Update-1.3.1.zip");
         var client=new UpdateClient();
         var result=Task.Run(()=>client.Check(dir,default,zip)).GetAwaiter().GetResult();
         if(result.Bytes!=0 || result.Changes.Length!=0)throw new Exception("Already installed");

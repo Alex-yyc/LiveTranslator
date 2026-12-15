@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 APP = ROOT / "dist" / ("LiveTranslator-" + VERSION)
 FULL = APP.parent / (APP.name + "-Win11-x64.zip")
 ASSETS = APP.parent / "updates" / ("v" + VERSION)
@@ -25,6 +25,18 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def pip_launcher(name):
+    return name.replace("\\", "/").casefold().startswith("runtime/lib/site-packages/bin/")
+
+
+def check_static_archive(archive, groups):
+    # --finish can reuse an archive prepared before this privacy fix.
+    with zipfile.ZipFile(archive) as z:
+        in_archive = any(pip_launcher(name.partition("/")[2]) for name in z.namelist())
+    if in_archive or any(pip_launcher(name) for part in groups for name in part["files"]):
+        raise ValueError("Cached build contains pip launchers. Run --prepare again.")
+
+
 def inventory(module):
     if module == "App":
         return sorted(APP / f for f in APP_FILES)
@@ -37,7 +49,8 @@ def inventory(module):
     if module == "Engine":
         return [APP/"Engine"/(n + ".pyc") for n in ("worker","streaming","inference","translation")]
     return sorted(f for f in (APP/module).rglob("*") if f.is_file()
-                  and "__pycache__" not in f.parts and f.suffix != ".pyc")
+                  and "__pycache__" not in f.parts and f.suffix != ".pyc"
+                  and not pip_launcher(f.relative_to(APP).as_posix()))
 
 
 def put(z, file, name):
@@ -86,6 +99,7 @@ def main():
         if args.prepare:
             return
     groups = json.loads((WORK/"static.json").read_text(encoding="utf8"))
+    check_static_archive(partial, groups)
     temp=WORK/"final.zip"
     shutil.copyfile(partial,temp)
     with zipfile.ZipFile(temp,"a") as z:

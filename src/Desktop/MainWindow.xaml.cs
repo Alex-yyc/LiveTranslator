@@ -52,23 +52,47 @@ public partial class MainWindow : Window
         SetBinding(WindowBilingualProperty,new Binding("IsChecked"){ Source=Bilingual });
         English.IsChecked=true;
         StandardMode.IsChecked=true;
+        Manager.Changed+=()=>{if(!closing)UpdateUi();};
         Captions.ItemsSource=history.Lines;
         Loaded+=async (_,_)=>{
+            var initialize=Manager.InitializeAsync(home);
+            if(ModelCatalog.Required(Mode,Quality).Any(m=>!m.Complete(Manager.Root))) ModelsTab.IsChecked=true;
             _=Task.Run(()=>GpuMemory.Monitor(text=>Dispatcher.InvokeAsync(()=>{
                 if (!closing) Vram.Text=text;
             }), monitoring.Token));
             await GetSources();
             if (!closing) meter.Start();
+            await initialize;
         };
         meter.Tick+=Tick;
         StateChanged+=(_,_) => SizeButton.Content=WindowState==WindowState.Maximized ? "\uE923" : "\uE922";
-        Closing+=(_,_)=>{
+        Closing+=async (_,e)=>{
+            if(closing) {e.Cancel=Manager.Working;return;}
             closing=true;
             meter.Stop();
             monitoring.Cancel();
+            Manager.Shutdown();
             End();
             overlay?.Shutdown();
+            if(Manager.Working)
+            {
+                // Let canceled transfers flush resumable files and remove temporary imports.
+                e.Cancel=true;
+                IsEnabled=false;
+                do {await Task.Delay(50);} while(Manager.Working);
+                Close();
+            }
         };
+    }
+
+    private void Navigate(object sender,RoutedEventArgs e)
+    {
+        if (LivePage==null) return;
+        bool models=sender==ModelsTab;
+        LivePage.Visibility=LiveFooter.Visibility=models?Visibility.Collapsed:Visibility.Visible;
+        Manager.Visibility=models?Visibility.Visible:Visibility.Collapsed;
+        if(models) Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
+        else UpdateUi();
     }
 
     private async void Refresh(object sender,RoutedEventArgs e) => await GetSources();
@@ -113,7 +137,9 @@ public partial class MainWindow : Window
             Pause();
             return;
         }
-        if (state==Phase.Warming || refreshing || Selected().Count==0) return;
+        if (state==Phase.Warming || refreshing) return;
+        if (!Manager.Recheck()) {ModelsTab.IsChecked=true;UpdateUi();return;}
+        if (Selected().Count==0) return;
         retry=false;
         Start();
     }
@@ -121,7 +147,15 @@ public partial class MainWindow : Window
     private void Start()
     {
         warning="";
-        if(EngineClient.CheckInstallation(home,Mode) is { } missing)
+        Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
+        if (!Manager.Recheck())
+        {
+            if(state!=Phase.Idle)Pause(true);
+            ModelsTab.IsChecked=true;
+            UpdateUi();
+            return;
+        }
+        if(EngineClient.CheckInstallation(home,Mode,Manager.Root,Quality) is { } missing)
         {
             if (state!=Phase.Idle) Pause();
             Warn("缺少 "+missing+"，請補齊離線套件。");
@@ -142,7 +176,7 @@ public partial class MainWindow : Window
             _=Observe(engine,home);
         }
         if (state!=Phase.Warming || current!=generation) return;
-        try {engine?.Configure(current,Mode,Quality);}
+        try {engine?.Configure(current,Mode,Quality,Manager.Available(ModelCatalog.Standard));}
         catch (IOException) {Failure("引擎未回應，請按繼續翻譯。");}
     }
 
@@ -151,7 +185,7 @@ public partial class MainWindow : Window
         try
         {
             await worker.RunAsync(home,CpuOnly.IsChecked==true, msg =>
-                Dispatcher.InvokeAsync(()=> {if (engine==worker && !closing) Handle(msg);}));
+                Dispatcher.InvokeAsync(()=> {if (engine==worker && !closing) Handle(msg);}),Manager.Root);
         }
         catch(Exception) { /* Surface a local diagnostic below without logging any speech. */ }
         if (engine!=worker || closing) return;
@@ -177,7 +211,7 @@ public partial class MainWindow : Window
 
     private bool RetryStandard()
     {
-        if (Quality==0 || state is not (Phase.Listening or Phase.Warming)) return false;
+        if (Quality==0 || !Manager.Available(ModelCatalog.Standard) || state is not (Phase.Listening or Phase.Warming)) return false;
         Pause(true);
         SetStandard();
         Start();
@@ -316,7 +350,8 @@ public partial class MainWindow : Window
 
     private void ChangeLanguage(object sender, RoutedEventArgs e)
     {
-        if (!IsLoaded || state is Phase.Idle or Phase.Paused) return;
+        if (!IsLoaded) return;
+        if (state is Phase.Idle or Phase.Paused) {UpdateUi();return;}
         DropStreams();
         Start();
     }
@@ -325,7 +360,7 @@ public partial class MainWindow : Window
     {
         if (!IsInitialized) return;
         if (CpuOnly.IsChecked==true) SetStandard();
-        UpdateProfilePicker();
+        UpdateUi();
     }
 
     private void ChangeQuality(object sender, RoutedEventArgs e)
@@ -338,15 +373,17 @@ public partial class MainWindow : Window
             return;
         }
         if (state==Phase.Paused) ReleaseEngine();
-        UpdateProfilePicker();
-        UpdateStatus();
+        UpdateUi();
     }
 
     private void UpdateProfilePicker()
     {
         bool cpu=CpuOnly.IsChecked==true;
         ProfileOptions.IsEnabled=state!=Phase.Warming;
-        HighMode.IsEnabled=HybridMode.IsEnabled=!cpu;
+        English.IsEnabled=Manager.CanChoose(ModelCatalog.English);
+        Japanese.IsEnabled=Auto.IsEnabled=Manager.CanChoose(ModelCatalog.Multilingual);
+        StandardMode.IsEnabled=Manager.CanChoose(ModelCatalog.Standard);
+        HighMode.IsEnabled=HybridMode.IsEnabled=!cpu && Manager.CanChoose(ModelCatalog.Large);
         string device=cpu || accelerator=="cpu" ? "CPU" : Quality==2 ? "GPU + CPU" : "GPU";
         ModelHint.Text=$"Hy-MT3 {(Quality==0 ? "1.8B" : "7B")} · {device}";
     }
@@ -381,7 +418,9 @@ public partial class MainWindow : Window
     {
         var selected=Selected();
         bool busy=state is Phase.Warming or Phase.Listening;
-        Go.IsEnabled=state!=Phase.Warming && !refreshing && selected.Count>0;
+        Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
+        bool need=!busy && !Manager.Ready;
+        Go.IsEnabled=state!=Phase.Warming && !refreshing && (need || selected.Count>0);
         RefreshButton.IsEnabled=!busy && !refreshing;
         CpuOnly.IsEnabled=state==Phase.Idle;
         UpdateProfilePicker();
@@ -394,7 +433,7 @@ public partial class MainWindow : Window
             tile.Box.Visibility=busy && tile.Box.IsChecked!=true ? Visibility.Collapsed : Visibility.Visible;
         }
         SourceHint.Text=busy?"暫停後可更換來源，收音不含麥克風":HomeLabel;
-        GoText.Text=state switch { Phase.Warming=>"載入中…", Phase.Listening=>"暫停翻譯", Phase.Paused=>"繼續翻譯", _=>"開始翻譯" };
+        GoText.Text=need?"前往模型管理":state switch { Phase.Warming=>"載入中…", Phase.Listening=>"暫停翻譯", Phase.Paused=>"繼續翻譯", _=>"開始翻譯" };
         GoSymbol.Data=Geometry.Parse(state==Phase.Listening?"M 0,0 H 3 V 12 H 0 Z M 8,0 H 11 V 12 H 8 Z":"M 0,0 L 11,7 0,14 Z");
         EmptyHeading.Text=state switch {Phase.Listening=>"正在聆聽", Phase.Warming=>"準備離線模型",Phase.Paused=>"翻譯已暫停",_=>"準備好聽譯了"};
         EmptyHelp.Text=state switch {
@@ -403,6 +442,11 @@ public partial class MainWindow : Window
             Phase.Paused=>"確認音訊來源後，按「繼續翻譯」。",
             _=>selected.Count==0?"在左側勾選音訊來源，再按「開始翻譯」。":"已選擇來源。按「開始翻譯」即可聆聽。"
         };
+        if(need)
+        {
+            EmptyHeading.Text="模型尚未就緒";
+            EmptyHelp.Text=Manager.Missing+"　請到「模型管理」查看進度、下載或匯入。";
+        }
         UpdateStatus();
         Display();
     }
@@ -483,6 +527,7 @@ public partial class MainWindow : Window
         overlay?.SetLocked(false);
         overlay?.Hide();
         if (WindowState==WindowState.Minimized) WindowState=WindowState.Normal;
+        LiveTab.IsChecked=true;
         Activate();
         SetFloatLabel();
     }

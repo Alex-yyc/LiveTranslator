@@ -35,12 +35,14 @@ def run():
     q.offer(event(0,False))
     q.offer(event(0))
     assert len(q.items)==2
-    assert q.take()[0]==(2,0,2)
+    assert q.take()[0]==(2,0,2,True)
     assert q.take()[0].final
     for i in range(16):q.offer(event(i))
     assert len(q.items)==8 and q.skipped
     q.reset(3,-1)
-    assert list(q.items)==[(3,-1,0)]
+    assert list(q.items)==[(3,-1,0,True)]
+    q.reset(4,1,1,False)
+    assert q.take()[0]==(4,1,1,False)
     print("PASS silence isolation, bounded clips, superseded previews, overload, reset")
 
 

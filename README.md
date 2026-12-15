@@ -1,14 +1,32 @@
-# 聽譯 · Live Translator 1.1.0
+# 聽譯 · Live Translator 1.2.0
 
-Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，將英文或日文翻成台灣繁體中文。預設手動英文，也能切換手動日文或英日自動偵測。模型隨可攜版提供，日常使用無須網路、API 金鑰或外部服務。
+Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，將英文或日文翻成台灣繁體中文。預設手動英文，也能切換手動日文或英日自動偵測。可攜版包含執行環境，第一次使用可下載所需模型，也可直接匯入舊版檔案。安裝模型後可離線翻譯，無須 API 金鑰或外部服務。
 
 ## 使用
 
-- 本機可直接執行 [LiveTranslator.exe](dist/LiveTranslator-1.1.0/LiveTranslator.exe)。
-- 帶到另一台電腦時，請複製 [完整 ZIP](dist/LiveTranslator-1.1.0-Win11-x64.zip) 並完整解壓縮到新目錄。壓縮檔約 9.7 GB，解壓縮約 11.1 GB。建議存放於短路徑，如 D:\Apps。保留舊資料夾即可隨時切回 1.0。
+- 將 `LiveTranslator-1.2.0-Win11-x64.zip` 完整解壓縮到可寫入的新目錄，例如 `D:\Apps`，執行 `LiveTranslator.exe`。保留舊版即可隨時切回。ZIP 約 1.9 GB，內含 GPU 與 CPU 所需的執行環境。
+- 預設使用 `LiveTranslator.exe` 旁的 `Models`。若已有 v1.1.0，按「模型管理 → 匯入模型 → 選擇資料夾」，選取舊版的 `Models`，確認勾選後按「匯入」。也可以自行複製整個 `Models` 到新版再啟動。
+- 首次使用英文與標準模式，按「下載所需模型」即可安裝約 1.83 GB。下載前請預留空間。四個模型合計約 7.47 GB。
 - 開啟 Zoom 等會議程式，在「音訊來源」旁按重新整理。勾選程式，選定來源語言，按「開始翻譯」。看到「翻譯中」後確認來源旁的音量表有反應。
 - 懸浮字幕和主視窗共用最近 100 句。按「歷史紀錄」回主視窗。若啟用滑鼠穿透，按 **Ctrl + Alt + L** 或主視窗「解除穿透」復原。
 - 暫停會停止收音並保留已確認的字幕，可變更來源再繼續。結束或關閉主視窗會清除字幕並停止引擎。要保留會議內容時請另外啟動 OBS。
+
+## 模型管理
+
+「模型管理」常駐於主視窗頂端。啟動或重新掃描時會檢查模型內容，優先驗證英文與標準模式。切換頁面不會停止翻譯或清除字幕。手動選擇未安裝的語言或模式時，按「前往模型管理」可查看缺少的項目。
+
+| 模型 | 用途 | 約需空間 |
+|---|---|---:|
+| Whisper small.en | 手動英文 | 486 MB |
+| Whisper small | 手動日文、英日自動偵測 | 486 MB |
+| Hy-MT3 1.8B Q4_K_M | 標準 | 1.35 GB |
+| Hy-MT3 7B Q4_K_M | 高品質及省顯存共用 | 5.15 GB |
+
+- 只有按「下載」或「續傳」才連線至 Hugging Face。來源固定在指定的版本，每個檔案都會驗證大小及 SHA-256。暫停或關閉會保留 `.lt-downloads` 中的下載進度，重新開啟後可按「續傳」。取消下載會清除該項的暫存檔。
+- 匯入可選單一 GGUF 或資料夾。只複製上述相符的模型，Whisper 需同時具備 `model.bin`、`config.json`、`tokenizer.json`、`vocabulary.txt`。已安裝的模型會略過。檔案異常時先備份原檔，再用「管理」驗證或移除。
+- 若預設資料夾唯讀，可變更位置。程式會複製現有模型，保留原始檔案。自訂位置記在目前帳戶的 `%LOCALAPPDATA%\LiveTranslator`，依程式所在路徑區分。選「還原預設」可恢復可攜配置。翻譯或暫停期間請先按「結束」再移除模型或更換位置。
+
+![模型管理](docs/models-1.2.png)
 
 ## 翻譯模式
 
@@ -18,15 +36,15 @@ Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，�
 | 高品質 | Hy-MT3 7B | 全部模型層交給 GPU，6 GB 筆電也可以選。 |
 | 省顯存 | Hy-MT3 7B | GPU 與 CPU 各處理 16 層，較慢。 |
 
-切換時短暫停止收音並清除暫定字幕，保留已定稿的內容。7B 缺檔、載入失敗或執行中斷時自動切回標準模式。單純速度慢時可手動切換。底部顯示整張 NVIDIA 顯示卡的顯存用量、定稿的翻譯耗時，以及含斷句、辨識和翻譯的末句延遲。
+切換時短暫停止收音並清除暫定字幕，保留已定稿的內容。7B 載入失敗或執行中斷時，若 1.8B 已安裝並驗證通過，會自動切回標準模式。單純速度慢時可手動切換。底部顯示整張 NVIDIA 顯示卡的顯存用量、定稿的翻譯耗時，以及含斷句、辨識和翻譯的末句延遲。
 
-[使用與排錯](docs/使用說明.txt) · [第一版需求規格](Windows即時翻譯工具-第一版需求規格.md) · [第三方元件](docs/NOTICES.md) · [新版驗證](docs/驗證紀錄-1.1.md) · [模型比較](docs/會議翻譯模型實測.md)
+[使用與排錯](docs/使用說明.txt) · [第一版需求規格](Windows即時翻譯工具-第一版需求規格.md) · [第三方元件](docs/NOTICES.md) · [新版驗證](docs/驗證紀錄-1.2.md) · [模型比較](docs/會議翻譯模型實測.md)
 
 ### 介面預覽
 
 以下畫面由 WPF 測試使用範例資料產生，未擷取使用者的桌面。
 
-![聽譯主視窗](docs/history-1.1.png)
+![聽譯主視窗](docs/history-1.2.png)
 
 ![懸浮字幕](docs/overlay.png)
 
@@ -46,9 +64,9 @@ Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，�
 ./build/build.ps1 -Python python
 ```
 
-首次建置會從 Microsoft、Python、PyPI、NuGet、GitHub 及 Hugging Face 取得工具、相依套件與模型。專案內的 `.tools` 存放 SDK、套件快取及測試資料。固定的模型版本及主要檔案雜湊見 `build/prepare.py`，Python 套件版本見 `build/python.lock`。完成後輸出到 `dist/LiveTranslator-1.1.0`。
+首次建置會從 Microsoft、Python、PyPI、NuGet 及 GitHub 取得工具及相依套件。建置過程不下載翻譯或辨識模型。專案內的 `.tools` 存放 SDK、套件快取及測試資料。模型版本及檔案雜湊見 `src/Desktop/Models/ModelCatalog.cs`，Python 套件版本見 `build/python.lock`。完成後輸出到 `dist/LiveTranslator-1.2.0`。
 
-已有完整建置環境及已還原的相依套件時，修改程式後可以離線重新發佈。若只有舊版的本機建置目錄和上次實測的模型快取，可先執行一次 `python build/prepare.py reuse`，重用原本的語音模型及 Python 執行環境並驗證兩款新翻譯模型。
+已有完整建置環境及已還原的相依套件時，修改程式後可以離線重新發佈。若保有 v1.1.0 的本機建置目錄，可先執行一次 `python build/prepare.py reuse` 沿用原有的 Runtime 及 Backend。封裝時會排除 Models 及個人設定。
 
 ```powershell
 ./build/build.ps1 -Prepared -NoZip
@@ -57,7 +75,7 @@ python build/package.py
 
 ## 執行驗證
 
-請在上述建置完成後執行。測試語句由 Windows 英文語音與本機日文語音合成。日文合成套件只用於開發測試，依賴 Python 3.12 x64。測試不讀取真實會議錄音。
+請在上述建置完成後執行。實際推論與會議測試需要先備妥四個模型。下載來源測試 `--source-check` 需連網，僅讀取小型配套檔與各大型模型末尾的 128 位元組。測試語句由 Windows 英文語音與本機日文語音合成。日文合成套件只用於開發測試，依賴 Python 3.12 x64。測試不讀取真實會議錄音。
 
 ```powershell
 $env:DOTNET_ROOT = "$PWD\.tools\dotnet"
@@ -69,13 +87,16 @@ python -m pip install --only-binary=:all: --target .tools/jatest pyopenjtalk-plu
 dotnet build tests/Checks.csproj
 dotnet build tests/UI/VisualCheck.csproj
 $check = 'tests/bin/Debug/net10.0-windows/Checks.dll'
+dotnet $check --catalog
+dotnet $check --source-check
 dotnet $check --history
 dotnet $check
 dotnet $check --cpu
 dotnet $check --profiles
-./dist/LiveTranslator-1.1.0/Runtime/python.exe -B tests/streaming_checks.py
-./dist/LiveTranslator-1.1.0/Runtime/python.exe -B -X utf8 tests/translation_checks.py --models
+./dist/LiveTranslator-1.2.0/Runtime/python.exe -B tests/streaming_checks.py
+./dist/LiveTranslator-1.2.0/Runtime/python.exe -B -X utf8 tests/translation_checks.py --models
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll
+dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --models
 ```
 
 以下測試會由本機測試程序播放極低音量的聲音，需有可用的 Windows 播放裝置，且允許查詢音訊工作階段。
@@ -86,4 +107,4 @@ dotnet $check --loop
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --session
 ```
 
-另可在第二個終端機同時執行 `./dist/LiveTranslator-1.1.0/Runtime/python.exe -B tests/encoder.py 38`，以合成畫面測試 H.264 NVENC，同時執行雙來源測試。這項測試不開啟或修改 OBS。
+另可在第二個終端機同時執行 `./dist/LiveTranslator-1.2.0/Runtime/python.exe -B tests/encoder.py 38`，以合成畫面測試 H.264 NVENC，同時執行雙來源測試。這項測試不開啟或修改 OBS。

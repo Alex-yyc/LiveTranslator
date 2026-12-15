@@ -50,7 +50,7 @@ class TranslationError(Exception):
 class LocalModel:
     def __init__(self, root: Path, profile: Profile):
         self.profile = profile
-        self.binary = root.parent / "Backend" / "llama-server.exe"
+        self.binary = Path(__file__).resolve().parents[1] / "Backend" / "llama-server.exe"
         self.weights = root / profile.model
         self.proc = None
         self.key = secrets.token_hex(32)
@@ -71,6 +71,9 @@ class LocalModel:
         # Ignore global llama.cpp server settings. No remote provider, web UI,
         # log file, slot export, prompt reuse, browser integration or proxy.
         env = {k:v for k,v in os.environ.items() if not k.upper().startswith(("LLAMA_", "GGML_"))}
+        # ASR and MT share the packaged CUDA 12 cuBLAS binaries.
+        blas = self.binary.parents[1] / "Runtime/Lib/site-packages/nvidia/cublas/bin"
+        env["PATH"] = str(blas) + os.pathsep + env.get("PATH", "")
         env["LLAMA_API_KEY"] = self.key
         args = [
             str(self.binary), "-m", str(self.weights), "--alias", self.alias,
@@ -146,6 +149,7 @@ class Translator:
     def __init__(self, root, factory=LocalModel):
         self.root = root
         self.factory = factory
+        self.allow_standard = True
         self.active = None
         self.fallback = ""
         self.converter = opencc.OpenCC("s2twp")
@@ -189,6 +193,8 @@ class Translator:
         self._standard(gpu)
 
     def _standard(self, gpu):
+        if not self.allow_standard:
+            raise TranslationError()
         if gpu:
             try:
                 self._load(Profile(STANDARD, True))

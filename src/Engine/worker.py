@@ -20,12 +20,12 @@ class Work:
         self.generation = -1
         self.skipped = False
 
-    def reset(self, gen, mode, quality=0):
+    def reset(self, gen, mode, quality=0, allow_standard=True):
         with self.cv:
             self.items.clear()
             self.skipped = False
             self.generation = gen
-            self.items.append((gen, mode, quality))
+            self.items.append((gen, mode, quality, allow_standard))
             self.cv.notify()
 
     def offer(self, item):
@@ -67,9 +67,9 @@ def receive(pipe, jobs, session):
             pid, gen, mode, clock = HEADER.unpack_from(packet)
             if pid == 0:
                 inputs.clear()
-                # Only control frames use the first four bytes of the empty PCM field.
-                quality, = struct.unpack_from("<i", packet, HEADER.size)
-                jobs.reset(gen, mode, quality)
+                # Byte 4 of the control payload disables fallback to an unverified model.
+                quality, blocked = struct.unpack_from("<iB", packet, HEADER.size)
+                jobs.reset(gen, mode, quality, not blocked)
                 continue
             if gen != jobs.generation:
                 continue
@@ -114,11 +114,12 @@ def process(jobs, engine, send, status):
     while True:
         item, skipped = jobs.take()
         if isinstance(item, tuple):
-            gen, mode, quality = item
+            gen, mode, quality, allow_standard = item
             if mode == -2:
                 break
             if mode < 0:
                 continue
+            mt.allow_standard = allow_standard
             engine.select(mode, quality)
             if gen == jobs.generation:
                 status("ready", gen)
@@ -146,7 +147,8 @@ def process(jobs, engine, send, status):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1] / "Models"
+    root = (Path(sys.argv[sys.argv.index("--models") + 1]) if "--models" in sys.argv
+            else Path(__file__).resolve().parents[1] / "Models")
     try:
         serve(root, "--cpu" in sys.argv)
     except BrokenPipeError:

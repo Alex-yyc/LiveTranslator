@@ -59,6 +59,13 @@ def simulate():
     tx.select(QUALITY, False)
     assert tx.profile == Profile(STANDARD, False) and tx.fallback == "nogpu"
     tx.close()
+    tx.allow_standard = False
+    try:
+        tx.select(QUALITY, False)
+        raise AssertionError("unverified standard fallback was loaded")
+    except TranslationError:
+        assert tx.active is None and Stub.running == 0
+    tx.allow_standard = True
     Stub.failed.add(Profile(STANDARD, False))
     try:
         tx.select(QUALITY, True)

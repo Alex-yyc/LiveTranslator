@@ -31,6 +31,7 @@ public partial class MainWindow
 
     public async Task SessionCheck()
     {
+        await Until(()=>!Manager.Scanning && Manager.Ready);
         await Until(()=> !refreshing);
         if(warning!="")throw new Exception("Failed source list");
         Console.WriteLine("Initial sources (count only) "+tiles.Count);

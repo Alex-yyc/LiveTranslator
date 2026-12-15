@@ -9,6 +9,27 @@ namespace LiveTranslator;
 
 public partial class MainWindow
 {
+    public async Task ModelPageCheck()
+    {
+        ModelsTab.IsChecked=true;
+        var temp=Directory.CreateDirectory(Path.GetFullPath(".tools/empty-"+Guid.NewGuid().ToString("N"))).FullName;
+        try
+        {
+            await Manager.InitializeAsync(temp);
+            if(Manager.Ready || !Go.IsEnabled || GoText.Text!="前往模型管理")throw new Exception("Missing model route");
+            VisualCheck.Render(this,"models-empty");
+            LiveTab.IsChecked=true;
+            StartPause(Go,new RoutedEventArgs());
+            if(ModelsTab.IsChecked!=true)throw new Exception("Navigation");
+            Width=MinWidth;Height=MinHeight;
+            VisualCheck.Render(this,"models-compact");
+            Width=1040;Height=704;
+            await Manager.Preview(this);
+        }
+        finally { Directory.Delete(temp,true); }
+        Console.WriteLine("PASS first run / missing models / model navigation / download states");
+    }
+
     public void Demo()
     {
         if(Mode!=0 || Quality!=0) throw new Exception("Default language or quality");
@@ -88,7 +109,7 @@ public static class VisualCheck
         app.InitializeComponent();
         if(args.Contains("--session"))
         {
-            MainWindow shell=new MainWindow(Path.GetFullPath("dist/LiveTranslator-1.1.0"));
+            MainWindow shell=new MainWindow(Path.GetFullPath("dist/LiveTranslator-1.2.0"));
             shell.Loaded += async (_,_)=>{
                 try
                 {
@@ -107,6 +128,17 @@ public static class VisualCheck
             return;
         }
         MainWindow window=new();
+        if(args.Contains("--models"))
+        {
+            var pump=new DispatcherFrame();
+            window.Dispatcher.InvokeAsync(async ()=>{
+                try {await window.ModelPageCheck();}
+                catch(Exception e) {Console.WriteLine(e); Environment.ExitCode=1;}
+                finally {pump.Continue=false;}
+            });
+            Dispatcher.PushFrame(pump);
+            return;
+        }
         window.Demo();
     }
 
@@ -126,5 +158,27 @@ public static class VisualCheck
         encoder.Frames.Add(BitmapFrame.Create(bmp));
         using var output=File.Create(".tools/"+label+".png");
         encoder.Save(output);
+    }
+}
+
+public partial class ModelManager
+{
+    internal Task Preview(Window window)
+    {
+        rows[ModelCatalog.English].State=rows[ModelCatalog.Standard].State=State.Ready;
+        Notify();
+        VisualCheck.Render(window,"models");
+        if(!Ready)throw new Exception("English pair");
+        SetSelection(1,2,false);
+        if(Ready || !Missing.Contains("Whisper") || !Missing.Contains("7B"))throw new Exception("Japanese + hybrid pair");
+        SetSelection(0,0,false);
+        var row=rows[ModelCatalog.Large];
+        row.State=State.Paused;row.Partial=row.Spec.Size/3;
+        Render();
+        VisualCheck.Render(window,"models-resume");
+        if(row.Action!="續傳" || !row.CanDiscard)throw new Exception("Resume");
+        SetSelection(0,0,true);
+        if(rows[ModelCatalog.Standard].CanRemove || SetFolder.IsEnabled)throw new Exception("Model in use");
+        return Task.CompletedTask;
     }
 }

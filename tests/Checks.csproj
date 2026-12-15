@@ -10,6 +10,7 @@
     <Compile Remove="UI/**/*.cs" />
     <Compile Include="../src/Desktop/Audio/*.cs" />
     <Compile Include="../src/Desktop/EngineClient.cs" />
+    <Compile Include="../src/Desktop/Models/*.cs" />
     <Compile Include="../src/Desktop/History.cs" Condition="Exists('../src/Desktop/History.cs')" />
   </ItemGroup>
 </Project>

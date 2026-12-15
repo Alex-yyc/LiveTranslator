@@ -25,20 +25,18 @@ internal sealed class EngineClient : IDisposable
     private int lost;
     public bool HadDrops => Interlocked.Exchange(ref lost, 0) > 0;
 
-    public static string? CheckInstallation(string home, int mode)
+    public static string? CheckInstallation(string home, int mode, string? modelRoot=null, int quality=0)
     {
-        string sub = mode == 0 ? "small.en" : "small";
-        // 7B is optional. The worker can still start standard mode if 7B is unavailable.
         foreach (string file in new[] { "Runtime/python.exe", "Engine/worker.py","Engine/translation.py",
-            "Models/Hy-MT3-1.8B-Q4_K_M.gguf", "Backend/llama-server.exe","Backend/llama-server-impl.dll",
-            "Backend/llama.dll","Backend/ggml.dll",
-            $"Models/{sub}/model.bin",$"Models/{sub}/tokenizer.json",$"Models/{sub}/vocabulary.txt",
-            $"Models/{sub}/config.json" })
+            "Engine/inference.py", "Engine/streaming.py", "Backend/llama-server.exe",
+            "Backend/llama-server-impl.dll", "Backend/llama.dll","Backend/ggml.dll" })
             if (!File.Exists(Path.Combine(home, file))) return file;
+        foreach (var model in ModelCatalog.Required(mode,quality))
+            if (!model.Complete(modelRoot ?? Path.Combine(home,"Models"))) return model.Name;
         return null;
     }
 
-    public async Task RunAsync(string home, bool cpu, Action<Reply> notify)
+    public async Task RunAsync(string home, bool cpu, Action<Reply> notify, string? modelRoot=null)
     {
         var token = lifetime.Token;
         var info = new ProcessStartInfo(Path.Combine(home, "Runtime", "python.exe"))
@@ -50,6 +48,11 @@ internal sealed class EngineClient : IDisposable
         foreach (string arg in new[] { "-B", "-X", "utf8", Path.Combine(home, "Engine", "worker.py") })
             info.ArgumentList.Add(arg);
         if (cpu) info.ArgumentList.Add("--cpu");
+        if (modelRoot!=null)
+        {
+            info.ArgumentList.Add("--models");
+            info.ArgumentList.Add(Path.GetFullPath(modelRoot));
+        }
         child = Process.Start(info) ?? throw new IOException("無法啟動離線引擎");
         job = GroupWithDescendants(child);
         // Drain, never persist model-library messages.
@@ -59,10 +62,11 @@ internal sealed class EngineClient : IDisposable
         await await Task.WhenAny(reader, writer).ConfigureAwait(false);
     }
 
-    public void Configure(int generation, int mode, int quality=0)
+    public void Configure(int generation, int mode, int quality=0, bool standardVerified=true)
     {
         var command=Pack(0, generation, mode, null);
         BitConverter.TryWriteBytes(command.AsSpan(20), quality);
+        command[24]=(byte)(standardVerified?0:1);
         if (!packets.Writer.TryWrite(command))
             throw new IOException("引擎忙碌");
     }

@@ -13,6 +13,8 @@
     <ApplicationDefinition Include="../../src/Desktop/App.xaml" Link="App.xaml"/>
     <Page Include="../../src/Desktop/MainWindow.xaml" Link="MainWindow.xaml"/>
     <Page Include="../../src/Desktop/Overlay.xaml" Link="Overlay.xaml"/>
+    <Page Include="../../src/Desktop/ModelManager.xaml" Link="ModelManager.xaml"/>
+    <Compile Include="../../src/Desktop/Models/*.cs"/>
     <Compile Include="../../src/Desktop/*.cs;../../src/Desktop/Audio/*.cs"/>
   </ItemGroup>
 </Project>

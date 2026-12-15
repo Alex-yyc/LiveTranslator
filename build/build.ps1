@@ -20,7 +20,7 @@ try {
         & $dotnet restore src/Desktop/LiveTranslator.csproj
         if($LASTEXITCODE) {throw 'Restore failed'}
     }
-    $out = Join-Path $root 'dist/LiveTranslator-1.1.0'
+    $out = Join-Path $root 'dist/LiveTranslator-1.2.0'
     & $dotnet publish src/Desktop/LiveTranslator.csproj -c Release --no-restore -o $out
     if($LASTEXITCODE) {throw 'Publish failed'}
     Copy-Item -Path 'docs/使用說明.txt','docs/NOTICES.md','docs/MIT-LICENSE.txt','docs/Apache-2.0.txt' -Destination $out

@@ -4,7 +4,22 @@ using System.Threading.Channels;
 using LiveTranslator;
 using LiveTranslator.Audio;
 
-var home = Path.GetFullPath("dist/LiveTranslator-1.1.0");
+var home = Path.GetFullPath("dist/LiveTranslator-1.2.0");
+if (args is ["--import-check",var from,var to])
+{
+    await ModelChecks.Import(from,to);
+    return;
+}
+if (args.Contains("--source-check"))
+{
+    await ModelChecks.Sources();
+    return;
+}
+if (args.Contains("--catalog"))
+{
+    await ModelChecks.Run();
+    return;
+}
 if (args.Contains("--history"))
 {
     var h = new History();
@@ -74,7 +89,8 @@ if (args.Contains("capture"))
 if (args.Length > 0 && !args[0].StartsWith("--")) home = Path.GetFullPath(args[0]);
 using var worker = new EngineClient();
 var events = Channel.CreateUnbounded<Reply>();
-var running = worker.RunAsync(home,args.Contains("--cpu"), r=>events.Writer.TryWrite(r));
+var modelRoot = Environment.GetEnvironmentVariable("LT_TEST_MODELS");
+var running = worker.RunAsync(home,args.Contains("--cpu"), r=>events.Writer.TryWrite(r),modelRoot);
 var watch = Stopwatch.StartNew();
 async Task<Reply> Receive()
 {
@@ -197,7 +213,7 @@ if(args.Contains("--loop"))
 for (int mode=0;mode<3;mode++)
 {
     int gen = mode+1;
-    if (EngineClient.CheckInstallation(home,mode)!=null) throw new Exception("Missing runtime");
+    if (EngineClient.CheckInstallation(home,mode,modelRoot)!=null) throw new Exception("Missing runtime");
     worker.Configure(gen,mode);
     var ready=await Receive();
     if (ready.Kind!="ready" || ready.Quality!=0 ||

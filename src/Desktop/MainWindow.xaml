@@ -29,7 +29,7 @@
                   Stroke="White" StrokeThickness="2.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <TextBlock Text="聽譯" FontSize="20" FontWeight="Bold" Margin="11,0,11,0"/>
-          <TextBlock Text="v1.3.1" FontSize="12" Foreground="#607382" Margin="0,2,0,0"/>
+          <TextBlock Text="v1.3.2" FontSize="12" Foreground="#607382" Margin="0,2,0,0"/>
         </StackPanel>
       </DockPanel>
     </Border>
@@ -177,6 +177,38 @@
           </ScrollViewer>
           <Button Name="Latest" Grid.Row="1" Click="BackToLatest" Background="{StaticResource Teal}" VerticalAlignment="Bottom" HorizontalAlignment="Center"
                   Margin="0,0,0,12" Foreground="White" Visibility="Collapsed" Content="↓  回到最新"/>
+          <Grid Name="WarmPanel" Grid.Row="1" Background="White" Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="396" Margin="8,0,8,12">
+              <Border Background="#E7F6F1" CornerRadius="16" Padding="13,6" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="M 8,1 A 7,7 0 1 1 7.99,1 M 8,4 L 8,8 11,10"
+                        Stroke="{StaticResource Teal}" StrokeThickness="1.45" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
+                  <TextBlock Name="WarmTime" Foreground="#006B60" FontSize="13" FontWeight="SemiBold" Margin="7,0,0,0"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Name="WarmTitle" TextAlignment="Center" FontSize="22" FontWeight="SemiBold" Margin="0,17,0,6"
+                         AutomationProperties.LiveSetting="Polite"/>
+              <TextBlock Name="WarmTarget" TextAlignment="Center" FontSize="14" Foreground="{StaticResource Muted}"/>
+              <UniformGrid Name="WarmSteps" Columns="4" Margin="0,25,0,23">
+                <UniformGrid.Resources>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="TextAlignment" Value="Center"/><Setter Property="FontSize" Value="13"/>
+                    <Setter Property="Margin" Value="0,8,0,0"/>
+                  </Style>
+                  <Style TargetType="Border">
+                    <Setter Property="Height" Value="5"/><Setter Property="CornerRadius" Value="3"/>
+                    <Setter Property="Margin" Value="3,0"/>
+                  </Style>
+                </UniformGrid.Resources>
+                <StackPanel><Border/><TextBlock Text="引擎啟動"/></StackPanel>
+                <StackPanel><Border/><TextBlock Text="語音辨識"/></StackPanel>
+                <StackPanel><Border/><TextBlock Text="翻譯服務"/></StackPanel>
+                <StackPanel><Border/><TextBlock Text="翻譯暖機"/></StackPanel>
+              </UniformGrid>
+              <TextBlock Name="WarmNote" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="13"/>
+              <TextBlock Text="就緒後會自動開始擷取所選音訊。" TextAlignment="Center" Margin="0,4,0,0" Foreground="{StaticResource Muted}" FontSize="13"/>
+            </StackPanel>
+          </Grid>
           <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="21,13">
             <DockPanel>
               <TextBlock Name="HistoryCount" Text="0 / 100" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Muted}"/>

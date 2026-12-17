@@ -17,6 +17,9 @@ LARGE = "Hy-MT3-7B-Q4_K_M.gguf"
 # Both pinned GGUFs have 32 transformer blocks. Keep the remaining blocks
 # and output layer on the CPU for the 6 GB profile.
 HYBRID_LAYERS = 16
+SERVICE_TIMEOUT = 60
+PROBE_TIMEOUT = 2
+CAPTION_TIMEOUT = 20
 LOCAL = "127.0.0.1"
 PROMPT = "將以下商務會議中的{lang}發言翻譯成繁體中文（台灣），只輸出譯文，不要額外解釋。\n\n"
 
@@ -42,9 +45,27 @@ class Profile:
             return "cpu"
         return "hybrid" if self.quality == HYBRID else "cuda"
 
+    @property
+    def warmup_timeout(self):
+        if not self.gpu:
+            return 30
+        return 45 if self.quality == STANDARD else 60
+
 
 class TranslationError(Exception):
     """A local backend failure. Never attach a caption or a response to this error."""
+
+
+class ServiceTimeout(TranslationError):
+    pass
+
+
+class WarmupTimeout(TranslationError):
+    pass
+
+
+def no_progress(stage, **fields):
+    pass
 
 
 class LocalModel:
@@ -60,7 +81,7 @@ class LocalModel:
     def alive(self):
         return self.proc is not None and self.proc.poll() is None
 
-    def start(self):
+    def start(self, *, progress=no_progress):
         if not self.weights.is_file():
             raise FileNotFoundError(self.weights.name)
         if not self.binary.is_file():
@@ -85,25 +106,41 @@ class LocalModel:
             "--device", "CUDA0" if self.profile.gpu else "none",
             "--fit", "off", "--gpu-layers", self.profile.layers,
         ]
+        progress("service", quality=self.profile.quality, accelerator=self.profile.device)
         self.proc = subprocess.Popen(args, cwd=self.binary.parent, env=env,
                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                      stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
-        deadline = time.monotonic() + 40
-        while self.alive and time.monotonic() < deadline:
+        self._wait_for_service()
+        # A cold first decode gets its own budget. Never submit it again in the probe loop.
+        progress("warmup", quality=self.profile.quality, accelerator=self.profile.device)
+        try:
+            self.translate("Hello.", "en", timeout=self.profile.warmup_timeout)
+        except TimeoutError as exc:
+            raise WarmupTimeout() from exc
+
+    def _wait_for_service(self):
+        deadline = time.monotonic() + SERVICE_TIMEOUT
+
+        def remaining():
+            left = deadline - time.monotonic()
+            if left <= 0:
+                raise ServiceTimeout()
+            return left
+
+        while self.alive:
             try:
-                if self._request("/health", timeout=2).get("status") == "ok":
-                    models = self._request("/v1/models", timeout=2).get("data", [])
+                if self._request("/health", timeout=min(PROBE_TIMEOUT, remaining())).get("status") == "ok":
+                    models = self._request("/v1/models", timeout=min(PROBE_TIMEOUT, remaining())).get("data", [])
+                    remaining()
                     if not any(m.get("id") == self.alias for m in models):
                         raise TranslationError()
-                    # Exercise the real template and first decode before enabling capture.
-                    self.translate("Hello.", "en")
                     return
             except (ConnectionError, socket.timeout, http.client.HTTPException):
                 pass
-            time.sleep(0.12)
+            time.sleep(min(0.12, remaining()))
         raise TranslationError()
 
-    def _request(self, route, payload=None, timeout=20):
+    def _request(self, route, payload=None, timeout=CAPTION_TIMEOUT):
         if not self.alive:
             raise TranslationError()
         # One connection per sentence avoids reusing an expired keep-alive after silence.
@@ -121,13 +158,13 @@ class LocalModel:
         finally:
             conn.close()
 
-    def translate(self, text, language):
+    def translate(self, text, language, *, timeout=CAPTION_TIMEOUT):
         prompt = PROMPT.format(lang="日文" if language == "ja" else "英文") + text
         result = self._request("/v1/chat/completions", {
             "model":self.alias, "messages":[{"role":"user", "content":prompt}],
             "max_tokens":128, "temperature":0, "seed":1234, "cache_prompt":False,
             "stream":False, "chat_template_kwargs":{"enable_thinking":False},
-        })
+        }, timeout=timeout)
         output = result["choices"][0]["message"]["content"]
         if not isinstance(output, str) or not output.strip():
             raise TranslationError()
@@ -163,26 +200,26 @@ class Translator:
     def profile(self):
         return self.active.profile
 
-    def _load(self, profile):
+    def _load(self, profile, progress=no_progress):
         if self.active and self.profile == profile and self.active.alive:
             return
         self.close()  # Never hold both model sizes in memory.
         candidate = self.factory(self.root, profile)
         try:
-            candidate.start()
+            candidate.start(progress=progress)
         except Exception:
             candidate.close()
             raise
         self.active = candidate
 
-    def select(self, quality, gpu):
+    def select(self, quality, gpu, *, progress=no_progress):
         if quality not in (STANDARD, QUALITY, HYBRID):
             raise ValueError("Unknown translation profile")
         self.fallback = ""
         if quality != STANDARD:
             if gpu:
                 try:
-                    self._load(Profile(quality, True))
+                    self._load(Profile(quality, True), progress)
                     return
                 except FileNotFoundError:
                     self.fallback = "missing"
@@ -190,20 +227,20 @@ class Translator:
                     self.fallback = "load"
             else:
                 self.fallback = "nogpu"
-        self._standard(gpu)
+        self._standard(gpu, progress)
 
-    def _standard(self, gpu):
+    def _standard(self, gpu, progress=no_progress):
         if not self.allow_standard:
             raise TranslationError()
         if gpu:
             try:
-                self._load(Profile(STANDARD, True))
+                self._load(Profile(STANDARD, True), progress)
                 return
             except FileNotFoundError:
                 raise
             except FAILURES:
                 self.fallback = "cpu"
-        self._load(Profile(STANDARD, False))
+        self._load(Profile(STANDARD, False), progress)
 
     def translate(self, text, language):
         if not text:

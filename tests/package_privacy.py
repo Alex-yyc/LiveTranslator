@@ -16,12 +16,12 @@ class PackagingPrivacy(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.app = self.root / "LiveTranslator-1.3.1"
+        self.app = self.root / "LiveTranslator-1.3.2"
         self.runtime = self.app / "Runtime"
 
     @staticmethod
     def populate(site):
-        for name in ["bin/cli.exe", "bin/cli-script.py", "nvidia/cublas/bin/cublas64_12.dll",
+        for name in ["bin/cli.exe", "bin/cli-script.py", ".cuda-cache/cache.bin", "nvidia/cublas/bin/cublas64_12.dll",
                      "nvidia/cudnn/bin/cudnn64_9.dll", "example/__init__.py"]:
             path = site / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,6 +30,7 @@ class PackagingPrivacy(unittest.TestCase):
     def check_site(self):
         site = self.runtime / "Lib/site-packages"
         self.assertFalse((site / "bin").exists())
+        self.assertFalse((site / ".cuda-cache").exists())
         for name in ["nvidia/cublas/bin/cublas64_12.dll", "nvidia/cudnn/bin/cudnn64_9.dll", "example/__init__.py"]:
             self.assertTrue((site / name).is_file())
 
@@ -42,10 +43,11 @@ class PackagingPrivacy(unittest.TestCase):
         self.check_site()
 
     def test_reuse(self):
-        old = self.root / "LiveTranslator-1.3.0"
+        old = self.root / "LiveTranslator-1.3.1"
         self.populate(old / "Runtime/Lib/site-packages")
         (old / "Runtime/python.exe").touch()
         (old / "Backend").mkdir()
+        (old / "Backend/llama-server.exe").touch()
         with patch.multiple(prepare, OUT=self.app, RUNTIME=self.runtime):
             prepare.reuse()
         self.check_site()

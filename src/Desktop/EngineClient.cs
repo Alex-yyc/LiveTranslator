@@ -11,7 +11,7 @@ namespace LiveTranslator;
 internal sealed record Reply(string Kind, int Generation = 0, int Pid = 0, long Start = 0,
     long End = 0, bool Final = false, string Language = "", string Original = "", string Chinese = "",
     string Device = "", string Error = "", int Quality = 0, string Accelerator = "",
-    string Fallback = "", int TranslationMs = 0);
+    string Fallback = "", int TranslationMs = 0, string Stage = "");
 
 internal sealed class EngineClient : IDisposable
 {

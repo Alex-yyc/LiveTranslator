@@ -9,7 +9,8 @@ for key in ("HF_HUB_OFFLINE", "HF_HUB_DISABLE_TELEMETRY", "TRANSFORMERS_OFFLINE"
 os.environ["OMP_NUM_THREADS"] = "2"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
-os.environ["CUDA_CACHE_DISABLE"] = "1"
+# Use the NVIDIA driver's disk cache defaults, including for llama-server.
+# Respect any explicit CUDA cache settings inherited from the user.
 
 # CUDA loads some of its libraries dynamically. Scope both search paths to this worker.
 handles = []
@@ -23,27 +24,30 @@ import ctranslate2 as ct
 import numpy as np
 from faster_whisper import WhisperModel
 from faster_whisper.vad import get_vad_model
-from translation import Translator
+from translation import Translator, no_progress
 
 
 class Inference:
     def __init__(self, root: Path, force_cpu=False):
         self.root = root
-        try:
-            self.device = "cpu" if force_cpu or not ct.get_cuda_device_count() else "cuda"
-        except (OSError, RuntimeError):
-            self.device = "cpu"
+        self.device = "cpu" if force_cpu else None
         self.asr = None
         self.current = ""
         self.threads = min(4, max(1, (os.cpu_count() or 4) // 2))
         self.translator = Translator(root)
         self.vad = get_vad_model().session
 
-    def select(self, mode, quality=0):
-        self._select_speech(mode)
-        self.translator.select(quality, self.device == "cuda")
+    def select(self, mode, quality=0, *, progress=no_progress):
+        if self.device is None:
+            progress("cuda")
+            try:
+                self.device = "cuda" if ct.get_cuda_device_count() else "cpu"
+            except (OSError, RuntimeError):
+                self.device = "cpu"
+        self._select_speech(mode, progress)
+        self.translator.select(quality, self.device == "cuda", progress=progress)
 
-    def _select_speech(self, mode):
+    def _select_speech(self, mode, progress):
         # Manual Japanese and auto detection share a multilingual model.
         name = "small.en" if mode == 0 else "small"
         if name == self.current:
@@ -57,22 +61,24 @@ class Inference:
         if not all((path / f).is_file() for f in ("model.bin", "tokenizer.json", "config.json")):
             raise FileNotFoundError(name)
         try:
-            self._load(path)
+            self._load(path, progress)
         except (RuntimeError, OSError, ValueError):
             if self.device == "cpu":
                 raise
             self.asr = None
             gc.collect()
             self.device = "cpu"
-            self._load(path)
+            self._load(path, progress)
         self.current = name
 
-    def _load(self, path):
+    def _load(self, path, progress):
+        progress("speech", device=self.device)
         self.asr = WhisperModel(str(path), device=self.device, local_files_only=True,
                                 compute_type="int8_float16" if self.device == "cuda" else "int8",
                                 cpu_threads=self.threads, num_workers=1)
         # Force lazy GPU initialization before capturing the user's first sentence.
         if self.device == "cuda":
+            progress("speech_warmup", device=self.device)
             self.asr.encode(np.zeros((80, 3000), dtype=np.float32))
 
     def recognize(self, audio, mode):

@@ -18,12 +18,12 @@ public partial class MainWindow
         Top=SystemParameters.VirtualScreenTop-3000;
     }
 
-    private async Task Until(Func<bool> condition)
+    private async Task Until(Func<bool> condition, int seconds=30)
     {
         var w=Stopwatch.StartNew();
         while(!condition())
         {
-            if(w.Elapsed.TotalSeconds>30)
+            if(w.Elapsed.TotalSeconds>seconds)
                 throw new TimeoutException($"State {state}, warning: {warning}, captions {history.Lines.Count}");
             await Task.Delay(50);
         }
@@ -49,7 +49,7 @@ public partial class MainWindow
             overlay=new Overlay{Opacity=0,WindowStartupLocation=WindowStartupLocation.Manual,Left=Left,Top=Top};
             overlay.Back+=HideOverlay;
             StartPause(Go,new RoutedEventArgs());
-            await Until(()=>state==Phase.Listening && overlay.IsVisible);
+            await Until(()=>state==Phase.Listening && overlay.IsVisible, StartupSeconds+5);
             await Task.Delay(400);
             player.StandardInput.WriteLine("play");
             await Until(()=>history.Lines.Any(x=>x.Final));
@@ -63,7 +63,7 @@ public partial class MainWindow
             {
                 int next=generation+1;
                 button.IsChecked=true;
-                await Until(()=>state==Phase.Listening && generation>=next);
+                await Until(()=>state==Phase.Listening && generation>=next, StartupSeconds+5);
                 if(button.IsChecked!=true || history.Lines.Count!=1 || streams.Count!=1 || warning!="")
                     throw new Exception("Profile change or caption retention failed: "+warning);
                 Console.WriteLine("PASS "+ModelHint.Text);

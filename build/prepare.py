@@ -11,7 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / ".tools"
-OUT = ROOT / "dist" / "LiveTranslator-1.3.1"
+OUT = ROOT / "dist" / "LiveTranslator-1.3.2"
 RUNTIME = OUT / "Runtime"
 CACHE = TOOLS / "packages"
 SDK = "10.0.405"
@@ -61,7 +61,7 @@ def runtime():
 def copy_runtime(source, destination, packages):
     # pip launchers embed the build interpreter path. Nested NVIDIA bin directories are required.
     def skip(folder, names):
-        ignored = shutil.ignore_patterns("__pycache__", "*.pyc")(folder, names)
+        ignored = shutil.ignore_patterns("__pycache__", "*.pyc", ".cuda-cache")(folder, names)
         if Path(folder) == packages:
             ignored.update(n for n in names if n.casefold() == "bin")
         return ignored
@@ -105,9 +105,12 @@ def backend():
 
 def reuse():
     """Copy only the runtime and backend from an existing build."""
-    previous = OUT.parent/"LiveTranslator-1.3.0"
-    if not (previous/"Runtime/python.exe").is_file():
-        previous = OUT.parent/"LiveTranslator-1.2.0"
+    for version in ("1.3.1", "1.3.0", "1.2.0"):
+        previous = OUT.parent / ("LiveTranslator-" + version)
+        if (previous/"Runtime/python.exe").is_file() and (previous/"Backend/llama-server.exe").is_file():
+            break
+    else:
+        raise FileNotFoundError("No earlier runtime to reuse. Run prepare.py runtime cuda backend.")
     copy_runtime(previous/"Runtime", RUNTIME, previous/"Runtime/Lib/site-packages")
     shutil.copytree(previous/"Backend", OUT/"Backend", dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "cublas64_12.dll", "cublasLt64_12.dll"))

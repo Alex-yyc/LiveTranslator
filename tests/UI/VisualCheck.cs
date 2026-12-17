@@ -30,6 +30,41 @@ public partial class MainWindow
         Console.WriteLine("PASS first run / missing models / model navigation / download states");
     }
 
+    private void WarmupCheck()
+    {
+        generation++;
+        state = Phase.Warming;
+        warmStarted = Environment.TickCount64 - 23000;
+        UpdateUi();
+        foreach (var stage in new[]{"engine","cuda","speech","speech_warmup","service","warmup"})
+        {
+            Handle(new Reply("progress",generation, Device:"cuda",Accelerator:"cuda",Stage:stage));
+            if (WarmTitle.Text.Length==0 || !Status.Text.Contains(WarmTitle.Text) || WarmPanel.Visibility!=Visibility.Visible ||
+                WarmTime.Text.Length==0 || Go.IsEnabled || !StopButton.IsEnabled || streams.Count!=0)
+                throw new Exception("Missing startup state " + stage);
+        }
+        string last = WarmTitle.Text;
+        Handle(new Reply("progress",generation-1,Stage:"service"));
+        if (WarmTitle.Text!=last || !last.Contains("GPU") || !WarmTarget.Text.Contains("1.8B"))
+            throw new Exception("Stale progress was accepted");
+        VisualCheck.Render(this,"warmup");
+        Width=MinWidth; Height=MinHeight;
+        Handle(new Reply("progress",generation, Quality:2,Accelerator:"hybrid",Stage:"warmup"));
+        VisualCheck.Render(this,"warmup-compact");
+        if (!WarmTitle.Text.Contains("GPU + CPU") || WarmTitle.ActualWidth>WarmPanel.ActualWidth ||
+            WarmTitle.ActualHeight==0) throw new Exception("Small warmup layout");
+        Handle(new Reply("progress",generation,Accelerator:"cpu",Stage:"service"));
+        if (!WarmTarget.Text.Contains("CPU") || !WarmNote.Text.Contains("改用 CPU")) throw new Exception("CPU fallback");
+        warmStarted=Environment.TickCount64-StartupSeconds*1000;
+        Handle(new Reply("ready",generation));
+        if (state!=Phase.Paused || !warning.Contains("150") || streams.Count!=0 || WarmPanel.Visibility==Visibility.Visible)
+            throw new Exception("Late ready accepted");
+        End();
+        warning="";
+        Width=1040; Height=704;
+        Console.WriteLine("PASS real progress rendering / stale messages / fallback / total timeout");
+    }
+
     public void Demo()
     {
         if(Mode!=0 || Quality!=0) throw new Exception("Default language or quality");
@@ -56,6 +91,7 @@ public partial class MainWindow
         }
         UpdateUi();
         VisualCheck.Render(this,"idle");
+        WarmupCheck();
         HybridMode.IsChecked=true;
         state=Phase.Listening;
         hardware="辨識 GPU";
@@ -107,15 +143,20 @@ public static class VisualCheck
     {
         App app = new();
         app.InitializeComponent();
+        if(args.Contains("--upgrade"))
+        {
+            Task.Run(MainWindow.UpgradeCheck).GetAwaiter().GetResult();
+            return;
+        }
         if(args.Contains("--online"))
         {
-            var live=Task.Run(()=>new UpdateClient().Check(Path.GetFullPath("dist/LiveTranslator-1.3.1"),default)).GetAwaiter().GetResult();
+            var live=Task.Run(()=>new UpdateClient().Check(Path.GetFullPath("dist/LiveTranslator-1.3.2"),default)).GetAwaiter().GetResult();
             Console.WriteLine($"PASS private signed release {live.Next.Version} / {live.Changes.Length} changes");
             return;
         }
         if(args.Contains("--session"))
         {
-            MainWindow shell=new MainWindow(Path.GetFullPath(Environment.GetEnvironmentVariable("LT_TEST_HOME") ?? "dist/LiveTranslator-1.3.1"));
+            MainWindow shell=new MainWindow(Path.GetFullPath(Environment.GetEnvironmentVariable("LT_TEST_HOME") ?? "dist/LiveTranslator-1.3.2"));
             shell.Loaded += async (_,_)=>{
                 try
                 {
@@ -137,7 +178,7 @@ public static class VisualCheck
         {
             // Give the test executable the same signed metadata the shipped WPF app sees at startup.
             foreach(string name in new[]{"version.json","version.sig"})
-                File.Copy(Path.Combine("dist/LiveTranslator-1.3.1",name),Path.Combine(AppContext.BaseDirectory,name),true);
+                File.Copy(Path.Combine("dist/LiveTranslator-1.3.2",name),Path.Combine(AppContext.BaseDirectory,name),true);
             new MainWindow().SettingsCheck();
             return;
         }

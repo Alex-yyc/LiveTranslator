@@ -172,7 +172,7 @@ public partial class MainWindow : Window
         Start();
     }
 
-    private void Start()
+    private void Start(long? initialStart=null)
     {
         warning="";
         Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
@@ -193,10 +193,12 @@ public partial class MainWindow : Window
         generation++;
         int current=generation;
         state=Phase.Warming;
-        warmStarted=Environment.TickCount64;
+        warmStarted=initialStart ?? Environment.TickCount64;
+        if (ExpireWarmup()) return;
         delay=null;
         translationMs=0;
         accelerator=hardware="";
+        ShowWarmup(new Reply("progress",current,Stage:engine==null ? "engine" : "configure"));
         UpdateUi();
         if (engine==null)
         {
@@ -239,10 +241,12 @@ public partial class MainWindow : Window
 
     private bool RetryStandard()
     {
+        if (ExpireWarmup()) return true;
         if (Quality==0 || !Manager.Available(ModelCatalog.Standard) || state is not (Phase.Listening or Phase.Warming)) return false;
+        long? initialStart=state==Phase.Warming ? warmStarted : null;
         Pause(true);
         SetStandard();
-        Start();
+        Start(initialStart);
         if (state==Phase.Warming) Warn("7B 未能啟動，正改用標準 1.8B。");
         return true;
     }
@@ -266,13 +270,23 @@ public partial class MainWindow : Window
 
     private void Handle(Reply r)
     {
+        if (ExpireWarmup()) return;
         if(r.Kind=="error")
         {
             if (RetryStandard()) return;
-            Failure("離線引擎載入或處理失敗（"+r.Error+"），請確認模型檔案。");
+            Failure(r.Error switch {
+                "ServiceTimeout"=>"翻譯服務未能在 60 秒內就緒，請釋放資源後重試。",
+                "WarmupTimeout"=>"翻譯暖機逾時，請釋放資源後重試。",
+                _=>"離線引擎載入或處理失敗（"+r.Error+"），請確認模型檔案。"
+            });
             return;
         }
         if (r.Generation!=generation) return;
+        if (r.Kind=="progress" && state==Phase.Warming)
+        {
+            ShowWarmup(r);
+            return;
+        }
         if (r.Kind=="ready" && state==Phase.Warming)
         {
             ApplyProfile(r);
@@ -408,8 +422,8 @@ public partial class MainWindow : Window
     {
         bool cpu=CpuOnly.IsChecked==true;
         ProfileOptions.IsEnabled=state!=Phase.Warming;
-        English.IsEnabled=Manager.CanChoose(ModelCatalog.English);
-        Japanese.IsEnabled=Auto.IsEnabled=Manager.CanChoose(ModelCatalog.Multilingual);
+        English.IsEnabled=state!=Phase.Warming && Manager.CanChoose(ModelCatalog.English);
+        Japanese.IsEnabled=Auto.IsEnabled=state!=Phase.Warming && Manager.CanChoose(ModelCatalog.Multilingual);
         StandardMode.IsEnabled=Manager.CanChoose(ModelCatalog.Standard);
         HighMode.IsEnabled=HybridMode.IsEnabled=!cpu && Manager.CanChoose(ModelCatalog.Large);
         string device=cpu || accelerator=="cpu" ? "CPU" : Quality==2 ? "GPU + CPU" : "GPU";
@@ -436,7 +450,7 @@ public partial class MainWindow : Window
 
     private string StateName => state switch
     {
-        Phase.Warming=>"正在載入離線模型…",
+        Phase.Warming=>warmSummary,
         Phase.Listening=>"翻譯中",
         Phase.Paused=>"已暫停",
         _=>"待命中"
@@ -446,6 +460,7 @@ public partial class MainWindow : Window
     {
         var selected=Selected();
         bool busy=state is Phase.Warming or Phase.Listening;
+        WarmPanel.Visibility=state==Phase.Warming?Visibility.Visible:Visibility.Collapsed;
         Manager.SetSelection(Mode,Quality,state!=Phase.Idle);
         bool need=!busy && !Manager.Ready;
         Settings.Availability(state==Phase.Idle && !Manager.Working && !Manager.Scanning);
@@ -494,8 +509,8 @@ public partial class MainWindow : Window
 
     private void Tick(object? sender,EventArgs e)
     {
-        if(state==Phase.Warming && Environment.TickCount64-warmStarted>90000 && !RetryStandard())
-            Failure("模型啟動逾時。請確認完整解壓縮程式後重試。");
+        if (ExpireWarmup()) return;
+        if (state==Phase.Warming) UpdateWarmClock();
         foreach(var pair in streams)
         {
             var meter=tiles[pair.Key].Level;
@@ -516,9 +531,9 @@ public partial class MainWindow : Window
 
     private void UpdateStatus()
     {
-        Status.Text=warning.Length==0 ? StateName : warning;
+        Status.Text=warning.Length==0 || state==Phase.Warming ? StateName : warning;
         Status.ToolTip=Status.Text;
-        Status.Foreground=warning.Length==0 ? (Brush)FindResource("Muted") : Warning;
+        Status.Foreground=warning.Length==0 || state==Phase.Warming ? (Brush)FindResource("Muted") : Warning;
         StatusDot.Fill=warning.Length!=0 ? Warning : state==Phase.Listening ? Accent : Brushes.LightSlateGray;
         Metrics.Text=hardware+(delay.HasValue ? $"   ·   翻譯 {translationMs} ms   ·   末句延遲 {delay.Value:0.0} 秒" : "");
     }

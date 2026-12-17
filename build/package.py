@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 APP = ROOT / "dist" / ("LiveTranslator-" + VERSION)
 FULL = APP.parent / (APP.name + "-Win11-x64.zip")
 ASSETS = APP.parent / "updates" / ("v" + VERSION)
@@ -33,6 +33,8 @@ def check_static_archive(archive, groups):
     # --finish can reuse an archive prepared before this privacy fix.
     with zipfile.ZipFile(archive) as z:
         in_archive = any(pip_launcher(name.partition("/")[2]) for name in z.namelist())
+        if any(".cuda-cache" in Path(name).parts for name in z.namelist()):
+            raise ValueError("Cached build contains driver data. Run --prepare again.")
     if in_archive or any(pip_launcher(name) for part in groups for name in part["files"]):
         raise ValueError("Cached build contains pip launchers. Run --prepare again.")
 
@@ -49,7 +51,7 @@ def inventory(module):
     if module == "Engine":
         return [APP/"Engine"/(n + ".pyc") for n in ("worker","streaming","inference","translation")]
     return sorted(f for f in (APP/module).rglob("*") if f.is_file()
-                  and "__pycache__" not in f.parts and f.suffix != ".pyc"
+                  and "__pycache__" not in f.parts and ".cuda-cache" not in f.parts and f.suffix != ".pyc"
                   and not pip_launcher(f.relative_to(APP).as_posix()))
 
 

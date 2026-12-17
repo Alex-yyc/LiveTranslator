@@ -1,10 +1,10 @@
-# 聽譯 · Live Translator 1.3.1
+# 聽譯 · Live Translator 1.3.2
 
 Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，將英文或日文翻成台灣繁體中文。預設手動英文，也能切換手動日文或英日自動偵測。可攜版包含執行環境，第一次使用可下載所需模型，也可直接匯入舊版檔案。安裝模型後可離線翻譯，無須 API 金鑰或外部服務。
 
 ## 使用
 
-- 將 `LiveTranslator-1.3.1-Win11-x64.zip` 完整解壓縮到可寫入的新目錄，例如 `D:\Apps`，執行 `LiveTranslator.exe`。保留舊版即可隨時切回。ZIP 約 1.9 GB，內含 GPU 與 CPU 所需的執行環境。
+- 將 `LiveTranslator-1.3.2-Win11-x64.zip` 完整解壓縮到可寫入的新目錄，例如 `D:\Apps`，執行 `LiveTranslator.exe`。保留舊版即可隨時切回。ZIP 約 1.9 GB，內含 GPU 與 CPU 所需的執行環境。
 - 預設使用 `LiveTranslator.exe` 旁的 `Models`。若已有 v1.2.0，按「模型管理 → 匯入模型 → 選擇資料夾」，選取舊版的 `Models`，確認勾選後按「匯入」。也可以自行複製整個 `Models` 到新版再啟動。
 - 首次使用英文與標準模式，按「下載所需模型」即可安裝約 1.83 GB。下載前請預留空間。四個模型合計約 7.47 GB。
 - 開啟 Zoom 等會議程式，在「音訊來源」旁按重新整理。勾選程式，選定來源語言，按「開始翻譯」。看到「翻譯中」後確認來源旁的音量表有反應。
@@ -13,9 +13,14 @@ Windows 11 x64 本機字幕工具。勾選一個或多個播放中的程式，�
 
 ## 設定與更新
 
-v1.3.1 移除了 21 個含建置電腦路徑的 Python 命令列啟動器。從 v1.3.0 更新時會替換主程式及 Runtime，保留模型與偏好。更新前的檔案仍在本機 Backup 供還原，分享時請使用新版完整 ZIP。
+v1.3.2 修正 GPU 首次暖機耗時較久時過早切換 CPU 的問題。按「開始翻譯」後可查看目前的啟動階段、使用的裝置及累計等待秒數。顯示「翻譯中」才會開始收音。會前可先啟動，等就緒後按「暫停翻譯」，保留已載入的模型和顯存。
 
-**由 v1.2.0 升級請使用 [完整 Win11-x64.zip](https://github.com/Alex-yyc/LiveTranslator/releases/download/v1.3.1/LiveTranslator-1.3.1-Win11-x64.zip)**，解壓到新的資料夾後匯入現有模型。v1.3.0 是首次支援簽章更新的版本。
+- 由 v1.3.1 升級可匯入 [離線更新包](https://github.com/Alex-yyc/LiveTranslator/releases/download/v1.3.2/LiveTranslator-Update-1.3.2.zip)，只替換主程式與引擎。從 v1.3.0 升級可先匯入 v1.3.1，或直接使用新版完整包。
+- 曾手動安裝 GPU 臨時修正的使用者，請先關閉程式，把自己新增的 <code>Engine/inference.py</code> 移到程式目錄之外，保留所有 <code>.pyc</code>。新版已內建修正。
+- CUDA 編譯快取由 NVIDIA 驅動程式管理，沿用電腦上的自訂設定。快取存放編譯後的 GPU 程式碼。模型每次開啟仍要載入，語音、字幕和譯文不會寫入此快取。
+- 服務載入最多等待 60 秒，每次探測最多 2 秒。首次翻譯暖機依序為標準 GPU 45 秒、高品質與省顯存 60 秒、CPU 30 秒。一般字幕請求維持 20 秒。一次啟動含自動重試合計最多 150 秒，就緒後立即開始收音。
+
+**由 v1.2.0 升級請使用 [完整 Win11-x64.zip](https://github.com/Alex-yyc/LiveTranslator/releases/download/v1.3.2/LiveTranslator-1.3.2-Win11-x64.zip)**，解壓到新的資料夾後匯入現有模型。v1.3.0 是首次支援簽章更新的版本。
 
 - 「設定 → 匯入更新包」可以直接選擇已從 Release 下載的 LiveTranslator-Update-版本.zip，無須解壓縮或連線。各更新包適用於上一個有簽章的版本。若跳版缺少某些元件，可依序匯入或使用最新完整包。1.3.0 的基準更新包用於同版驗證，無法直接套用到 1.2.0。
 - 「設定 → 檢查更新」會使用電腦中已登入並有存取權的 [GitHub CLI](https://cli.github.com/manual/gh_release_download)。確認版本與大小後只下載異動的元件。程式不保存 GitHub 憑證，不自動檢查更新，也不會在翻譯或進行模型作業時安裝。
@@ -51,11 +56,13 @@ v1.3.1 移除了 21 個含建置電腦路徑的 Python 命令列啟動器。從 
 
 切換時短暫停止收音並清除暫定字幕，保留已定稿的內容。7B 載入失敗或執行中斷時，若 1.8B 已安裝並驗證通過，會自動切回標準模式。單純速度慢時可手動切換。底部顯示整張 NVIDIA 顯示卡的顯存用量、定稿的翻譯耗時，以及含斷句、辨識和翻譯的末句延遲。
 
-[使用與排錯](docs/使用說明.txt) · [第一版需求規格](Windows即時翻譯工具-第一版需求規格.md) · [第三方元件](docs/NOTICES.md) · [新版驗證](docs/驗證紀錄-1.3.md) · [模型比較](docs/會議翻譯模型實測.md)
+[使用與排錯](docs/使用說明.txt) · [第一版需求規格](Windows即時翻譯工具-第一版需求規格.md) · [第三方元件](docs/NOTICES.md) · [新版驗證](docs/驗證紀錄-1.3.2.md) · [模型比較](docs/會議翻譯模型實測.md)
 
 ### 介面預覽
 
 以下畫面由 WPF 測試使用範例資料產生，未擷取使用者的桌面。
+
+![暖機進度示意](docs/warmup-1.3.2.png)
 
 ![聽譯主視窗](docs/history-1.3.png)
 
@@ -77,21 +84,21 @@ v1.3.1 移除了 21 個含建置電腦路徑的 Python 命令列啟動器。從 
 ./build/build.ps1 -Python python
 ```
 
-首次建置會從 Microsoft、Python、PyPI、NuGet 及 GitHub 取得工具及相依套件。建置過程不下載翻譯或辨識模型。專案內的 `.tools` 存放 SDK、套件快取及測試資料。模型版本及檔案雜湊見 `src/Desktop/Models/ModelCatalog.cs`，Python 套件版本見 `build/python.lock`。完成後輸出到 `dist/LiveTranslator-1.3.1`。
+首次建置會從 Microsoft、Python、PyPI、NuGet 及 GitHub 取得工具及相依套件。建置過程不下載翻譯或辨識模型。專案內的 `.tools` 存放 SDK、套件快取及測試資料。模型版本及檔案雜湊見 `src/Desktop/Models/ModelCatalog.cs`，Python 套件版本見 `build/python.lock`。完成後輸出到 `dist/LiveTranslator-1.3.2`。
 
-已有完整建置環境及已還原的相依套件時，修改程式後可以離線重新發佈。若保有 v1.3.0 或 v1.2.0 的本機建置目錄，可先執行一次 `python build/prepare.py reuse` 沿用原有的 Runtime 及 Backend。封裝時會排除 Models、個人設定和 pip 建立的命令列啟動器。請保留 NVIDIA 套件內的 bin 目錄。
+已有完整建置環境及已還原的相依套件時，修改程式後可以離線重新發佈。若保有 v1.3.1、v1.3.0 或 v1.2.0 的本機建置目錄，可先執行一次 `python build/prepare.py reuse` 沿用原有的 Runtime 及 Backend。封裝時會排除 Models、個人設定和 pip 建立的命令列啟動器。請保留 NVIDIA 套件內的 bin 目錄。
 
 ```powershell
 ./build/build.ps1 -Prepared -NoZip
 python -B tests/package_privacy.py
-python build/package.py --previous dist/LiveTranslator-1.3.0/version.json
+python build/package.py --previous dist/LiveTranslator-1.3.1/version.json
 ```
 
 ## 後續發版
 
 - 本機開發建置可指定 -NoZip。正式簽署使用建立 v1.3.0 時的 Windows 帳戶和電腦，私鑰由 Windows CNG 以不可匯出方式保存。公開金鑰在 src/Update/ReleaseKey.cs。若金鑰遺失，需要另行產生金鑰及發布新的完整安裝包，已有安裝無法自動信任新金鑰。
-- 發版前同步更新專案版本、發佈路徑、版本標示和 build/release-notes.txt。傳入 -Previous 指向前一版的 version.json，旁邊需有 version.sig。也可以直接執行 python build/package.py --previous dist/LiveTranslator-1.3.0/version.json 以保留未變更元件的版本。更新程式本身沒有變動時維持其專案版本。
-- 發布私人 Release 時上傳完整 ZIP、離線更新 ZIP 及 dist/updates/v版本 內的 manifest.json、manifest.sig 和版號與本次發行相同的元件 ZIP。保留舊版元件以支援線上跨版更新。最後檢查 GitHub 上每個檔案的大小和雜湊，確認標籤指向指定提交。
+- 發版前同步更新專案版本、發佈路徑、版本標示和 build/release-notes.txt。傳入 -Previous 指向前一版的 version.json，旁邊需有 version.sig。也可以直接執行 python build/package.py --previous dist/LiveTranslator-1.3.1/version.json 以保留未變更元件的版本。更新程式本身沒有變動時維持其專案版本。
+- 發布 Release 時上傳完整 ZIP、離線更新 ZIP 及 dist/updates/v版本 內的 manifest.json、manifest.sig 和版號與本次發行相同的元件 ZIP。保留舊版元件以支援線上跨版更新。最後檢查 GitHub 上每個檔案的大小和雜湊，確認標籤指向指定提交。
 
 ## 執行驗證
 
@@ -114,12 +121,15 @@ dotnet $check --history
 dotnet $check
 dotnet $check --cpu
 dotnet $check --profiles
-./dist/LiveTranslator-1.3.1/Runtime/python.exe -B tests/streaming_checks.py
-./dist/LiveTranslator-1.3.1/Runtime/python.exe -B -X utf8 tests/translation_checks.py --models
+./dist/LiveTranslator-1.3.2/Runtime/python.exe -B tests/streaming_checks.py
+./dist/LiveTranslator-1.3.2/Runtime/python.exe -B -X utf8 tests/warmup_checks.py
+./dist/LiveTranslator-1.3.2/Runtime/python.exe -B -X utf8 tests/translation_checks.py --models
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --models
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --settings
-# 選用。需要能存取私人儲存庫的 GitHub CLI 登入
+# 在保留 v1.3.1 建置目錄時驗證離線更新
+dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --upgrade
+# 選用。需要已登入 GitHub CLI
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --online
 ```
 
@@ -131,4 +141,4 @@ dotnet $check --loop
 dotnet tests/UI/bin/Debug/net10.0-windows/VisualCheck.dll --session
 ```
 
-另可在第二個終端機同時執行 `./dist/LiveTranslator-1.3.1/Runtime/python.exe -B tests/encoder.py 38`，以合成畫面測試 H.264 NVENC，同時執行雙來源測試。這項測試不開啟或修改 OBS。
+另可在第二個終端機同時執行 `./dist/LiveTranslator-1.3.2/Runtime/python.exe -B tests/encoder.py 38`，以合成畫面測試 H.264 NVENC，同時執行雙來源測試。這項測試不開啟或修改 OBS。

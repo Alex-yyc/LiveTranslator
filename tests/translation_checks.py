@@ -1,4 +1,5 @@
 """Only synthetic text. Use the published embedded Python with -B -X utf8."""
+import os
 import sys
 import time
 from pathlib import Path
@@ -8,7 +9,7 @@ from unittest.mock import patch
 
 from translation import Translator, LocalModel, STANDARD, QUALITY, HYBRID, Profile, TranslationError
 
-ROOT = Path(sys.executable).resolve().parents[1] / "Models"
+ROOT = Path(os.environ.get("LT_TEST_MODELS") or Path(sys.executable).resolve().parents[1] / "Models")
 
 
 class Stub:
@@ -19,7 +20,7 @@ class Stub:
         self.profile = profile
         self.alive = False
 
-    def start(self):
+    def start(self, *, progress=None):
         assert Stub.running == 0
         Stub.running += 1
         self.alive = True

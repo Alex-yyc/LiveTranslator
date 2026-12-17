@@ -4,7 +4,7 @@ using System.Threading.Channels;
 using LiveTranslator;
 using LiveTranslator.Audio;
 
-var home = Path.GetFullPath("dist/LiveTranslator-1.3.1");
+var home = Path.GetFullPath("dist/LiveTranslator-1.3.2");
 if (args is ["--import-check",var from,var to])
 {
     await ModelChecks.Import(from,to);
@@ -94,13 +94,20 @@ var running = worker.RunAsync(home,args.Contains("--cpu"), r=>events.Writer.TryW
 var watch = Stopwatch.StartNew();
 async Task<Reply> Receive()
 {
-    var read = events.Reader.ReadAsync().AsTask();
-    if (await Task.WhenAny(read,running).WaitAsync(TimeSpan.FromSeconds(45)) == running)
+    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(155));
+    Reply msg;
+    do
     {
-        await running;
-        throw new Exception("Unexpected engine exit");
-    }
-    Reply msg = await read;
+        var read = events.Reader.ReadAsync(deadline.Token).AsTask();
+        if (await Task.WhenAny(read,running) == running)
+        {
+            await running;
+            throw new Exception("Unexpected engine exit");
+        }
+        msg = await read;
+        if (msg.Kind == "progress")
+            Console.WriteLine($"{watch.Elapsed.TotalSeconds:F2} {msg.Stage} {msg.Generation} {msg.Device} {msg.Accelerator} {msg.Quality}");
+    } while (msg.Kind == "progress");
     Console.WriteLine($"{watch.Elapsed.TotalSeconds:F2} {msg.Kind} {msg.Device} {msg.Pid} {msg.Final} {msg.Language} {msg.Original} / {msg.Chinese} {msg.Error} {msg.Quality} {msg.Accelerator} {msg.Fallback} {msg.TranslationMs}ms");
     if(msg.Kind=="error") throw new Exception("Engine error " + msg.Error);
     return msg;

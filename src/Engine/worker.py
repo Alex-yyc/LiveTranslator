@@ -120,7 +120,12 @@ def process(jobs, engine, send, status):
             if mode < 0:
                 continue
             mt.allow_standard = allow_standard
-            engine.select(mode, quality)
+
+            def progress(stage, **details):
+                if gen == jobs.generation:
+                    send("progress", generation=gen, stage=stage, **details)
+
+            engine.select(mode, quality, progress=progress)
             if gen == jobs.generation:
                 status("ready", gen)
             continue
